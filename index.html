@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 2: Renewable Energy & Sustainability - 40 MCQ Bilingual Exam</title>
+    <!-- Tailwind CSS for modern spacing and structural grid layout -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Times New Roman"', 'Times', 'serif', '"Chonburi"'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f7f6f2; /* Soft academic off-white */
+            color: #1a1a1a;
+        }
+        /* Custom border accent matching classic journals */
+        .academic-border {
+            border: 1px solid #2d3748;
+        }
+        .double-border {
+            border: 4px double #2d3748;
+        }
+        /* Custom radio styles for beautiful exam selections */
+        input[type="radio"]:checked + label {
+            background-color: #f0ede4;
+            border-color: #1a1a1a;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="font-serif min-h-screen py-8 px-4 sm:px-6 lg:px-8">
+
+    <div class="max-w-5xl mx-auto">
+        <!-- HEADER PORTION -->
+        <div class="text-center pb-6 mb-8 border-b-2 border-stone-800">
+            <p class="text-xs uppercase tracking-widest text-stone-600 font-bold">Bilingual Science Department | แผนกวิทยาศาสตร์สองภาษา</p>
+            <h1 class="text-3xl sm:text-4xl font-bold uppercase mt-2 text-stone-900 tracking-tight">Grade 9 Science (Energy & Environment)</h1>
+            <h2 class="text-xl sm:text-2xl italic text-stone-800 mt-1">Lesson 2: Renewable Energy & Sustainability | พลังงานหมุนเวียนและความยั่งยืน</h2>
+            <div class="mt-4 flex flex-wrap justify-center gap-4 text-sm font-semibold text-stone-700">
+                <span>📍 Term 1, AY 2026</span>
+                <span>•</span>
+                <span>⏱️ Exam Duration: 25 Minutes (40 Marks)</span>
+            </div>
+        </div>
+
+        <!-- DEMOGRAPHIC SETUP -->
+        <div id="demographics-screen" class="bg-white p-6 rounded-lg double-border mb-8 shadow-sm">
+            <h3 class="text-lg font-bold uppercase border-b border-stone-300 pb-2 mb-4 text-stone-800">Student Examination Registration | ลงทะเบียนผู้สอบ</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div>
+                    <label class="block text-sm font-bold uppercase text-stone-700 mb-1">Full Name (EN/TH) | ชื่อ-นามสกุล</label>
+                    <input type="text" id="student-name" placeholder="e.g. Somchai Dev" class="w-full bg-stone-50 border border-stone-400 p-2.5 rounded focus:outline-none focus:ring-1 focus:ring-stone-900">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold uppercase text-stone-700 mb-1">Student ID | เลขประจำตัวผู้สอบ</label>
+                    <input type="text" id="student-id" placeholder="e.g. 10943" class="w-full bg-stone-50 border border-stone-400 p-2.5 rounded focus:outline-none focus:ring-1 focus:ring-stone-900">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold uppercase text-stone-700 mb-1">Classroom / Section | ห้องเรียน</label>
+                    <input type="text" id="student-class" placeholder="e.g. Grade 9/1" class="w-full bg-stone-50 border border-stone-400 p-2.5 rounded focus:outline-none focus:ring-1 focus:ring-stone-900">
+                </div>
+            </div>
+            <div class="mt-6 flex justify-end">
+                <button onclick="startExamination()" class="bg-stone-900 hover:bg-stone-800 text-white font-bold uppercase tracking-wider px-6 py-3 transition duration-150">
+                    Begin Examination | เริ่มการสอบ
+                </button>
+            </div>
+        </div>
+
+        <!-- EXAM ROOM GRID (HIDDEN BY DEFAULT) -->
+        <div id="exam-room" class="hidden">
+            <!-- TIMER & NAVIGATION CONTROLS -->
+            <div class="sticky top-0 z-50 bg-white p-4 rounded-lg border border-stone-300 shadow-md mb-6 flex flex-wrap justify-between items-center gap-4">
+                <div class="flex items-center gap-3">
+                    <span class="inline-block w-3 h-3 rounded-full bg-red-600 animate-pulse"></span>
+                    <span class="text-sm font-bold uppercase tracking-wide text-stone-700">Exam Live | กำลังดำเนินการสอบ</span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="text-right">
+                        <p class="text-xs uppercase text-stone-500 font-bold">Time Remaining | เวลาที่เหลือ</p>
+                        <p id="countdown-clock" class="text-2xl font-bold text-red-600">25:00</p>
+                    </div>
+                    <button onclick="triggerSubmitConfirmation()" class="bg-stone-900 hover:bg-stone-800 text-white font-bold text-sm uppercase px-5 py-2.5">
+                        Submit Paper | ส่งกระดาษคำตอบ
+                    </button>
+                </div>
+            </div>
+
+            <!-- MAIN DIVISIONS: QUESTION PANELS + SIDE NAVIGATION MAP -->
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+                <!-- QUESTIONS DISPLAY PORTION (3 COLS) -->
+                <div class="lg:col-span-3 space-y-6" id="questions-container">
+                    <!-- Dynamic Question Nodes Injected via JS -->
+                </div>
+
+                <!-- SIDEBAR EXAM MONITOR (1 COL) -->
+                <div class="lg:col-span-1">
+                    <div class="sticky top-28 space-y-6">
+                        <div class="bg-white p-5 rounded-lg border border-stone-300 shadow-sm">
+                            <h4 class="text-xs uppercase tracking-wider font-bold text-stone-600 mb-3 border-b pb-1">Question Navigation | เลือกข้ามข้อ</h4>
+                            
+                            <!-- GRID MAP -->
+                            <div class="grid grid-cols-5 gap-2" id="exam-grid-navigator">
+                                <!-- Dynamic links from 1 to 40 will be loaded -->
+                            </div>
+
+                            <!-- LEGEND -->
+                            <div class="mt-4 pt-4 border-t border-stone-200 text-xs text-stone-600 space-y-1.5 font-sans">
+                                <div class="flex items-center gap-2">
+                                    <span class="inline-block w-3.5 h-3.5 rounded border border-stone-400 bg-white"></span>
+                                    <span>Unanswered | ยังไม่ตอบ</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="inline-block w-3.5 h-3.5 rounded bg-stone-900 text-white text-center text-[10px]">✓</span>
+                                    <span>Answered | ตอบแล้ว</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="inline-block w-3.5 h-3.5 rounded bg-amber-400"></span>
+                                    <span>Flagged for Review | ปักหมุดทบทวน</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- STUDENT METADATA WIDGET -->
+                        <div class="bg-stone-50 p-4 rounded-lg border border-stone-300 text-xs">
+                            <p class="font-bold uppercase text-stone-700">Examiner | รายละเอียดผู้เข้าสอบ</p>
+                            <p class="mt-1 font-semibold text-stone-900" id="widget-student-name">Name: -</p>
+                            <p class="text-stone-600" id="widget-student-id">ID: -</p>
+                            <p class="text-stone-600" id="widget-student-class">Class: -</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- OUTCOME ANALYTICS PLATFORM (HIDDEN UNTIL SUBMISSION) -->
+        <div id="results-room" class="hidden space-y-8">
+            <div class="bg-white p-8 rounded-lg double-border shadow-md">
+                <div class="text-center pb-4 mb-6 border-b">
+                    <p class="text-xs uppercase font-bold text-stone-500 tracking-widest">Scientific Diagnostic Scorecard | ผลการวินิจฉัยเชิงวิชาการ</p>
+                    <h3 class="text-3xl font-bold uppercase mt-1">Official Results Certificate</h3>
+                    <p class="italic text-stone-600 text-sm mt-1">Grade 9 Bilingual Science Syllabus - Lesson 2</p>
+                </div>
+
+                <!-- DIAGNOSTIC INSIGHTS SCALAR GRID -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center my-8">
+                    <div class="p-4 bg-stone-50 border border-stone-300 rounded">
+                        <span class="block text-xs uppercase tracking-wide font-bold text-stone-500">Academic Score | คะแนนสอบ</span>
+                        <span id="final-raw-score" class="text-5xl font-bold mt-2 inline-block">0 / 40</span>
+                    </div>
+                    <div class="p-4 bg-stone-50 border border-stone-300 rounded">
+                        <span class="block text-xs uppercase tracking-wide font-bold text-stone-500">Grading Award | ระดับผลการเรียน</span>
+                        <span id="final-academic-grade" class="text-5xl font-bold text-stone-900 mt-2 inline-block">-</span>
+                    </div>
+                    <div class="p-4 bg-stone-50 border border-stone-300 rounded">
+                        <span class="block text-xs uppercase tracking-wide font-bold text-stone-500">Completion Time | เวลาที่ใช้สอบ</span>
+                        <span id="time-spent-badge" class="text-5xl font-bold text-stone-900 mt-2 inline-block">00:00</span>
+                    </div>
+                </div>
+
+                <!-- DIAGNOSTIC EVALUATION BOX -->
+                <div class="p-6 bg-stone-50 border border-stone-300 rounded mb-8">
+                    <h4 class="text-sm font-bold uppercase text-stone-800 border-b pb-1 mb-3">Diagnostic Performance Analysis | สรุปวิเคราะห์จุดเด่นจุดด้อยของผู้เรียน</h4>
+                    <div class="space-y-4 text-sm leading-relaxed text-stone-700">
+                        <div>
+                            <span class="font-bold text-green-700">🌟 Cognitive Strengths | ความเข้าใจระดับดีเยี่ยม:</span>
+                            <p id="strengths-report" class="mt-1">Calculating mathematical relationships or recognizing core definitions based on your assessment results.</p>
+                        </div>
+                        <div>
+                            <span class="font-bold text-red-700">⚠️ Critical Areas for Growth | จุดที่ต้องเร่งพัฒนาและทบทวนเพิ่มเติม:</span>
+                            <p id="weaknesses-report" class="mt-1">Analyzing state PDP targets, efficiency matrices, or evaluating system boundaries based on wrong answers.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EXPORT & DOWNLOAD REPORT BUTTON -->
+                <div class="flex flex-wrap justify-between gap-4 pt-4 border-t border-stone-200">
+                    <button onclick="restartExaminationProcess()" class="border border-stone-400 bg-stone-50 hover:bg-stone-100 text-stone-800 font-bold uppercase text-sm px-6 py-3">
+                        Retake Test | ทำแบบทดสอบใหม่
+                    </button>
+                    <button onclick="downloadDiagnosticReportDoc()" class="bg-stone-900 hover:bg-stone-800 text-white font-bold uppercase text-sm px-6 py-3 flex items-center gap-2">
+                        📥 Download MS Word Report | ดาวน์โหลดรายงานผลการสอบ (Word)
+                    </button>
+                </div>
+            </div>
+
+            <!-- DETAILED PERFORMANCE REPORT & FEEDBACK FOR STUDENTS -->
+            <div class="bg-white p-8 rounded-lg double-border shadow-md">
+                <h4 class="text-xl font-bold uppercase text-stone-900 mb-6 border-b pb-2">Reviewed Paper Registry | รายการตรวจสอบและแก้ไขคำตอบอย่างละเอียด</h4>
+                <div id="answers-audit-trail" class="space-y-6">
+                    <!-- Populated dynamically upon submission -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PERSISTENT DIALOG POPUP (FOR ALERTS / ACTIONS) -->
+    <div id="alert-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex justify-center items-center p-4">
+        <div class="bg-white rounded-lg p-6 max-w-md w-full border border-stone-400 text-center shadow-2xl">
+            <h4 id="alert-title" class="text-lg font-bold uppercase text-stone-900">Warning Alert</h4>
+            <p id="alert-message" class="text-sm mt-3 text-stone-600 leading-relaxed">System dialog information here.</p>
+            <div id="alert-actions" class="mt-6 flex justify-center gap-4">
+                <button onclick="hideDialog()" class="border border-stone-400 hover:bg-stone-100 text-stone-800 font-bold text-xs uppercase px-5 py-2.5 rounded">
+                    Dismiss | ปิด
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // MASTER MULTILINGUAL QUESTION DATA (40 CONCEPTS BASED ON SYLLABUS GRID)
+        const examQuestions = [
+            {
+                id: 1,
+                category: "K",
+                bloom: "Remember",
+                skill: "Digital Literacy",
+                q_en: "Which of the following is considered a RENEWABLE energy source because it naturally replenishes within a human lifetime?",
+                q_th: "ข้อใดจัดเป็นแหล่งพลังงานหมุนเวียน (Renewable) เนื่องจากสามารถฟื้นตัวทดแทนได้ตามธรรมชาติภายในชั่วชีวิตมนุษย์?",
+                a: "Coal (ถ่านหิน)",
+                b: "Natural gas (ก๊าซธรรมชาติ)",
+                c: "Solar energy (พลังงานแสงอาทิตย์)",
+                d: "Uranium (ยูเรเนียม)",
+                correct: "c",
+                explanation_en: "Solar energy comes continuously from the sun's nuclear fusion and is replenished daily without exhausting the resource.",
+                explanation_th: "พลังงานแสงอาทิตย์เกิดจากการฟิวชันนิวเคลียร์ของดวงอาทิตย์อย่างต่อเนื่อง มีการเติมเต็มใหม่ทุกวันโดยไม่มีวันหมดสิ้น"
+            },
+            {
+                id: 2,
+                category: "K",
+                bloom: "Remember",
+                skill: "Critical Thinking",
+                q_en: "Which of the following resources is categorized as NON-renewable due to requiring millions of years to form in nature?",
+                q_th: "ทรัพยากรในข้อใดถูกจัดกลุ่มให้อยู่ในประเภท 'พลังงานสิ้นเปลือง' (Non-renewable) เนื่องจากต้องใช้เวลาสร้างตัวในธรรมชาตินานหลายล้านปี?",
+                a: "Wind energy (พลังงานลม)",
+                b: "Crude oil (น้ำมันดิบ)",
+                c: "Biomass energy (พลังงานชีวมวล)",
+                d: "Geothermal energy (พลังงานความร้อนใต้พิภพ)",
+                correct: "b",
+                explanation_en: "Crude oil is a fossil fuel formed over geologic timescales from organic sediments under extreme pressure, meaning it cannot be replaced once consumed.",
+                explanation_th: "น้ำมันดิบเป็นเชื้อเพลิงฟอสซิลที่ก่อตัวในมาตราธรณีกาลจากตะกอนอินทรีย์ภายใต้ความดันสูง เมื่อใช้หมดไปแล้วจะไม่สามารถสร้างทดแทนได้ในเวลาอันสั้น"
+            },
+            {
+                id: 3,
+                category: "K",
+                bloom: "Remember",
+                skill: "Digital Literacy",
+                q_en: "What does the abbreviation 'PV' stand for in the context of solar energy harvesting materials?",
+                q_th: "ตัวย่อคำว่า 'PV' ในบริบทของวัสดุอุปกรณ์เก็บเกี่ยวพลังงานแสงอาทิตย์ ย่อมาจากคำศัพท์เทคนิคใด?",
+                a: "Power Voltage (กำลังแรงดันไฟฟ้า)",
+                b: "Photovoltaic (โฟโตวอลเทอิก)",
+                c: "Plus-Volt (ค่าประจุบวก)",
+                d: "Pure-Voltaic (ระบบแรงดันบริสุทธิ์)",
+                correct: "b",
+                explanation_en: "PV stands for Photovoltaic ('photo' meaning light, and 'voltaic' representing voltage/electricity generation directly from light exposure).",
+                explanation_th: "PV ย่อมาจาก Photovoltaic (คำว่า photo หมายถึงแสง และ voltaic หมายถึงแรงดันไฟฟ้า ซึ่งเป็นการแปลงแสงเป็นไฟฟ้าโดยตรง)"
+            },
+            {
+                id: 4,
+                category: "K",
+                bloom: "Remember",
+                skill: "Communication",
+                q_en: "Which physical device is primary for converting the fluid kinetic energy of moving air masses directly into electrical energy?",
+                q_th: "อุปกรณ์เชิงกายภาพข้อใดมีหน้าที่หลักในการแปลงพลังงานจลน์ของมวลอากาศไหลเคลื่อนที่ให้เป็นพลังงานไฟฟ้าโดยตรง?",
+                a: "Industrial Boiler (หม้อต้มอุตสาหกรรม)",
+                b: "Wind Turbine (กังหันลมผลิตไฟฟ้า)",
+                c: "Nuclear Reactor (เตาปฏิกรณ์นิวเคลียร์)",
+                d: "Capacitor (ตัวเก็บประจุ)",
+                correct: "b",
+                explanation_en: "Wind turbines extract kinetic energy from the wind to spin an electromagnetic generator, producing clean electricity.",
+                explanation_th: "กังหันลมทำหน้าที่ดึงพลังงานจลน์จากกระแสลมมาหมุนเพลาเพื่อส่งไปยังเครื่องกำเนิดไฟฟ้าแม่เหล็กไฟฟ้าในการสร้างกระแสไฟฟ้าสะอาด"
+            },
+            {
+                id: 5,
+                category: "K",
+                bloom: "Remember",
+                skill: "Citizenship",
+                q_en: "The United Nations Sustainable Development Goal 7 (SDG 7) explicitly targets which global challenge by 2030?",
+                q_th: "เป้าหมายการพัฒนาที่ยั่งยืนของสหประชาชาติ ข้อที่ 7 (SDG 7) มุ่งหวังที่จะจัดการกับความท้าทายระดับโลกข้อใดภายในปี 2030?",
+                a: "Clean water and sanitation for everyone (การจัดหาน้ำสะอาดและสุขอนามัย)",
+                b: "Quality primary education for all children (การศึกษาที่มีคุณภาพสำหรับเด็กทุกคน)",
+                c: "Affordable, reliable, sustainable and modern energy for all (พลังงานสะอาดราคาเข้าถึงได้และมั่นคง)",
+                d: "Gender equality across workforce sectors (ความเท่าเทียมทางเพศในทุกภาคส่วน)",
+                correct: "c",
+                explanation_en: "SDG 7 focuses on securing affordable, sustainable, reliable, and modern clean energy for all human societies globally.",
+                explanation_th: "SDG 7 มุ่งเน้นไปที่การสร้างหลักประกันการเข้าถึงพลังงานที่ราคาเป็นมิตร มีความน่าเชื่อถือ ยั่งยืน และทันสมัยสำหรับทุกภาคส่วนทั่วโลก"
+            },
+            {
+                id: 6,
+                category: "K",
+                bloom: "Understand",
+                skill: "Critical Thinking",
+                q_en: "What is the primary scientific reason fossil fuels are classified as non-renewable despite forming continuously in nature?",
+                q_th: "เหตุผลทางวิทยาศาสตร์ที่สำคัญที่สุดที่ทำให้เชื้อเพลิงฟอสซิลจัดอยู่ในกลุ่มพลังงานไม่หมุนเวียน แม้ว่ามันจะยังเกิดการก่อตัวขึ้นตามธรรมชาติอย่างต่อเนื่องคือข้อใด?",
+                a: "The market price of drilling and refining fossil fuels is prohibitively expensive. (ราคาในตลาดสำหรับการเจาะและกลั่นเชื้อเพลิงนั้นมีราคาแพงเกินไป)",
+                b: "Their rate of extraction and consumption by humans vastly outpaces their rate of geological formation. (อัตราการดึงมาใช้และบริโภคของมนุษย์เร็วกว่าอัตราการเกิดใหม่ตามธรรมชาติหลายล้านเท่า)",
+                c: "They generate high particulate emissions when combusted incorrectly in factories. (พวกมันสร้างมลพิษทางอากาศเมื่อเผาไหม้ไม่สมบูรณ์ในโรงงาน)",
+                d: "They are found only in deep geographic layers under oceanic shelves. (พวกมันสามารถพบได้ในชั้นดินที่ลึกมากใต้ทะเลเท่านั้น)",
+                correct: "b",
+                explanation_en: "Fossil fuels take millions of years to form from organic layers, while humans deplete these geological reserves within centuries.",
+                explanation_th: "เชื้อเพลิงฟอสซิลต้องใช้เวลาก่อตัวยาวนานหลายล้านปีจากซากอินทรีย์ ในขณะที่มนุษย์ใช้ปริมาณสำรองเหล่านี้จนร่อยหรอไปภายในไม่กี่ศตวรรษ"
+            },
+            {
+                id: 7,
+                category: "K",
+                bloom: "Understand",
+                skill: "Communication",
+                q_en: "Biomass energy conversion utilizes organic material which contains stored chemical energy sourced from which cosmic process?",
+                q_th: "การแปลงพลังงานชีวมวลอาศัยวัตถุดิบอินทรีย์ซึ่งสะสมพลังงานเคมีที่ได้รับมาจากกระบวนการนอกโลกข้อใด?",
+                a: "Solar radiation captured through plant photosynthesis (รังสีดวงอาทิตย์ที่เก็บกักไว้โดยการสังเคราะห์ด้วยแสงของพืช)",
+                b: "Geothermal convection currents in tectonic cracks (กระแสการพาความร้อนใต้พิภพในแนวรอยแยกแผ่นเปลือกโลก)",
+                c: "The gravitational pull of lunar tidal cycles (แรงดึงดูดทางน้ำขึ้นน้ำลงของดวงจันทร์)",
+                d: "Cosmic microwave background noise (รังสีไมโครเวฟพื้นหลังของจักรวาล)",
+                correct: "a",
+                explanation_en: "Biomass consists of plant matter and agricultural wastes that stored solar radiation chemical energy via photosynthesis.",
+                explanation_th: "ชีวมวลประกอบด้วยพืชและวัสดุเหลือทิ้งทางการเกษตรที่กักเก็บพลังงานจากแสงแดดมาเปลี่ยนเป็นพลังงานเคมีผ่านกระบวนการสังเคราะห์ด้วยแสง"
+            },
+            {
+                id: 8,
+                category: "K",
+                bloom: "Understand",
+                skill: "Digital Literacy",
+                q_en: "Which step matches the physical mechanics of electricity generation inside a conventional hydroelectric dam?",
+                q_th: "ขั้นตอนใดแสดงอธิบายถึงกลศาสตร์การทำงานที่ทำให้เกิดไฟฟ้าขึ้นได้ภายในเขื่อนพลังงานน้ำแบบดั้งเดิม?",
+                a: "Boiling water into steam using coal-fired heaters to drive high-pressure pipes. (การต้มน้ำจนเกิดไอน้ำด้วยความร้อนจากการเผาไหม้ถ่านหินเพื่อนำไปผลักท่อความดันสูง)",
+                b: "Exploiting gravitational potential energy of high-altitude water to spin kinetic water turbines. (การใช้ประโยชน์จากพลังงานศักย์ของมวลน้ำในระดับความสูงที่ต่างกันตกลงมาหมุนใบกังหัน)",
+                c: "Separating water molecules into pure gaseous hydrogen and oxygen using high voltage. (การแยกโมเลกุลน้ำออกเป็นก๊าซไฮโดรเจนและออกซิเจนบริสุทธิ์โดยใช้แรงดันไฟฟ้าสูง)",
+                d: "Adding cooling chemicals to high-salinity water reserves. (การเติมสารระเหยเคมีลงในอ่างกักเก็บน้ำที่มีความเค็มสูง)",
+                correct: "b",
+                explanation_en: "Hydro dams use gravitational potential energy of elevated water body, converting it into kinetic energy as it flows down to turn turbines.",
+                explanation_th: "เขื่อนเก็บน้ำอาศัยพลังงานศักย์จากมวลน้ำในที่สูงเพื่อเปลี่ยนรูปเป็นพลังงานจลน์ขณะที่น้ำไหลลงท่อไปขับเคลื่อนให้กังหันน้ำหมุนเครื่องกำเนิดไฟฟ้า"
+            },
+            {
+                id: 9,
+                category: "K",
+                bloom: "Understand",
+                skill: "Critical Thinking",
+                q_en: "Geothermal energy production primarily relies on what specific terrestrial thermal source?",
+                q_th: "โรงผลิตไฟฟ้าพลังงานความร้อนใต้พิภพ อาศัยแหล่งพลังงานความร้อนเฉพาะเจาะจงใดจากส่วนลึกใต้ผิวโลกเป็นหลัก?",
+                a: "The thermal output of underwater solar heaters. (ความร้อนจากการสะสมรังสีดวงอาทิตย์ในบ่อเกลือใต้ทะเล)",
+                b: "Subsurface rock structures heated by radioactive decay and heat from the Earth's core. (หินใต้เปลือกโลกที่ร้อนจัดเนื่องจากการสลายตัวของสารกัมมันตรังสีและความร้อนในแกนโลก)",
+                c: "Hot winds moving inside cavern networks. (กระแสลมร้อนที่เคลื่อนตัวอยู่ภายในโพรงใต้ดินอย่างหนาแน่น)",
+                d: "Decomposing animal bones under geological strata. (ปฏิกิริยาย่อยสลายตัวของกระดูกสัตว์ในชั้นตะกอนธรณี)",
+                correct: "b",
+                explanation_en: "Geothermal heat comes from deep within the Earth, driven by original planet formation heat and continuous radioactive decay of deep crust elements.",
+                explanation_th: "ความร้อนใต้พิภพมาจากส่วนลึกของโลก โดยขับเคลื่อนด้วยความร้อนหลงเหลือจากการก่อตัวของดาวเคราะห์และการสลายตัวทางรังสีขององค์ประกอบเปลือกโลกชั้นใน"
+            },
+            {
+                id: 10,
+                category: "K",
+                bloom: "Understand",
+                skill: "Digital Literacy",
+                q_en: "What is the literal environmental balance described when a nation declares a 'Net-Zero' emission target?",
+                q_th: "เป้าหมายการปล่อยก๊าซเรือนกระจก 'สุทธิเป็นศูนย์' (Net-Zero Emissions) ในระดับนโยบายชาตินั้น หมายถึงความสมดุลทางสิ่งแวดล้อมข้อใด?",
+                a: "Complete prohibition of electricity generation systems inside boundaries. (การสั่งระงับระบบสายส่งและโรงไฟฟ้าทั้งหมดภายในพรมแดนอย่างสิ้นเชิง)",
+                b: "Transitioning 100% of vehicular transport immediately to simple pedal bicycles. (การย้ายพฤติกรรมการเดินทางของผู้คน 100% ไปใช้จักรยานสองล้อโดยทันที)",
+                c: "A absolute equilibrium where all emitted anthropogenic greenhouse gases are perfectly balanced by removals. (ความสมดุลที่ปริมาณก๊าซเรือนกระจกที่ปล่อยจากกิจกรรมมนุษย์เท่ากับปริมาณที่ถูกดูดกลับอย่างสมบูรณ์)",
+                d: "Using only grid resources that require zero financial funding to construct. (การเลือกสร้างระบบสายส่งที่ไม่มีต้นทุนทางเงินทุนเลย)",
+                correct: "c",
+                explanation_en: "Net-zero implies that greenhouse gas emissions released match the amount actively pulled out from the atmosphere through carbon capture or afforestation.",
+                explanation_th: "Net-Zero คือสภาวะที่ก๊าซเรือนกระจกที่ปลดปล่อยสู่ชั้นบรรยากาศถูกชดเชยออกไปในสัดส่วนเท่ากันผ่านการดูดซับธรรมชาติและการกักเก็บคาร์บอนด้วยเทคโนโลยี"
+            },
+            {
+                id: 11,
+                category: "S",
+                bloom: "Apply",
+                skill: "Critical Thinking",
+                q_en: "A commercial solar panel module has a rated output power (P) of 200 Watts. If it receives peak sunshine for 5.0 hours daily, calculate its daily electrical energy (E) generation in Wh.",
+                q_th: "แผงโซลาร์เซลล์มีกำลังผลิตติดตั้ง (P) เท่ากับ 200 วัตต์ หากแผงนี้ได้รับแสงแดดเต็มที่ต่อเนื่องเป็นเวลา 5.0 ชั่วโมงต่อวัน พลังงานไฟฟ้า (E) ที่ผลิตได้ในหนึ่งวันคือข้อใด?",
+                a: "40 Wh",
+                b: "200 Wh",
+                c: "1,000 Wh",
+                d: "2,000 Wh",
+                correct: "c",
+                explanation_en: "Using formula $E = P \\times t$, $E = 200\\text{ W} \\times 5\\text{ hours} = 1,000\\text{ Wh}$ (or $1\\text{ kWh}$).",
+                explanation_th: "ใช้สูตรคำนวณ $E = P \\times t$ จะได้ $E = 200\\text{ วัตต์} \\times 5\\text{ ชั่วโมง} = 1,000\\text{ วัตต์-ชั่วโมง}$ (หรือ $1\\text{ หน่วย}$)"
+            },
+            {
+                id: 12,
+                category: "S",
+                bloom: "Apply",
+                skill: "Digital Literacy",
+                q_en: "A home with rooftop solar consumes 300 kWh of utility electricity per month. If the national grid utility charge is fixed at 4.0 Baht per kWh, what is their monthly electricity bill before taxes?",
+                q_th: "ครัวเรือนที่ติดตั้งแผงโซลาร์หลังคา ยังคงต้องดึงไฟฟ้าจากระบบสายส่งหลักอีก 300 หน่วย (kWh) ต่อเดือน หากค่าไฟของสายส่งกำหนดคงที่ที่ 4.0 บาทต่อหน่วย ค่าไฟฟ้ารอบเดือนนี้คือข้อใด?",
+                a: "750 Baht (บาท)",
+                b: "1,000 Baht (บาท)",
+                c: "1,200 Baht (บาท)",
+                d: "1,500 Baht (บาท)",
+                correct: "c",
+                explanation_en: "The total billing is computed as $\\text{Units Consumed} \\times \\text{Rate} = 300\\text{ kWh} \\times 4\\text{ Baht} = 1,200\\text{ Baht}$.",
+                explanation_th: "คำนวณจากปริมาณหน่วยไฟฟ้าที่ใช้คูณอัตราคงที่: $300\\text{ หน่วย} \\times 4\\text{ บาท} = 1,200\\text{ บาท}$"
+            },
+            {
+                id: 13,
+                category: "S",
+                bloom: "Apply",
+                skill: "Critical Thinking",
+                q_en: "Assume 1.0 MWh of solar electricity avoids 0.5 tonnes of CO₂ emissions. If a floating solar facility generates 100 MWh of clean electricity over a month, how many tonnes of carbon dioxide are avoided?",
+                q_th: "สมมติว่าพลังงานไฟฟ้าจากโซลาร์ทุกๆ 1.0 MWh ช่วยหลีกเลี่ยงการปล่อยก๊าซ CO₂ ได้ 0.5 ตัน หากโรงไฟฟ้าลอยน้ำผลิตไฟได้ 100 MWh ในรอบเดือน จะช่วยลดการปลดปล่อยก๊าซ CO₂ ได้กี่ตัน?",
+                a: "5.0 tonnes (ตัน)",
+                b: "50 tonnes (ตัน)",
+                c: "100 tonnes (ตัน)",
+                d: "500 tonnes (ตัน)",
+                correct: "b",
+                explanation_en: "Using ratio calculation: $100\\text{ MWh} \\times 0.5\\text{ tonnes/MWh} = 50\\text{ tonnes}$ of avoided CO₂ emissions.",
+                explanation_th: "คำนวณตามสัดส่วนการลดก๊าซเรือนกระจก: $100\\text{ MWh} \\times 0.5\\text{ ตัน/MWh} = 50\\text{ ตัน}$ ของก๊าซคาร์บอนไดออกไซด์ที่ลดลงได้"
+            },
+            {
+                id: 14,
+                category: "S",
+                bloom: "Apply",
+                skill: "Digital Literacy",
+                q_en: "A wind generation facility with 100 MW maximum capacity operates with an annual Capacity Factor (CF) of 20%. Calculate the actual energy output generated by this wind farm over a single 24-hour day.",
+                q_th: "โรงไฟฟ้าพลังงานลมมีกำลังผลิตติดตั้งสูงสุด 100 MW ทำงานด้วยค่าตัวประกอบกำลังผลิตเฉลี่ย (CF) 20% พลังงานไฟฟ้าจริงที่ผลิตได้ในหนึ่งวัน (24 ชั่วโมง) คือข้อใด?",
+                a: "100 MWh",
+                b: "240 MWh",
+                c: "480 MWh",
+                d: "2,400 MWh",
+                correct: "c",
+                explanation_en: "Daily output equals $\\text{Capacity} \\times 24\\text{ hours} \\times \\text{Capacity Factor} = 100\\text{ MW} \\times 24\\text{ h} \\times 0.20 = 480\\text{ MWh}$.",
+                explanation_th: "คำนวณพลังงานที่ผลิตจริง: $100\\text{ MW} \\times 24\\text{ ชั่วโมง} \\times 0.20\\text{ (CF)} = 480\\text{ MWh}$"
+            },
+            {
+                id: 15,
+                category: "S",
+                bloom: "Apply",
+                skill: "Communication",
+                q_en: "A computer science laboratory measures their desktop server energy consumption as 2,500 Wh. Convert this value into standard utility energy units (kWh).",
+                q_th: "ห้องปฏิบัติการคอมพิวเตอร์วัดการใช้ไฟฟ้าของเซิร์ฟเวอร์ได้เท่ากับ 2,500 วัตต์-ชั่วโมง (Wh) จงแปลงค่านี้ให้อยู่ในหน่วยมาตรฐาน (kWh) หรือที่เรียกว่า 'หน่วยไฟ'?",
+                a: "0.25 kWh",
+                b: "2.5 kWh",
+                c: "25 kWh",
+                d: "250 kWh",
+                correct: "b",
+                explanation_en: "Since $1\\text{ kWh} = 1,000\\text{ Wh}$, the conversion is computed by dividing the watt-hours by 1,000: $2,500 / 1,000 = 2.5\\text{ kWh}$.",
+                explanation_th: "เนื่องจาก $1\\text{ kWh (หน่วย)} = 1,000\\text{ Wh}$ การแปลงค่าจึงคำนวณโดยหารด้วยพัน: $2,500 / 1,000 = 2.5\\text{ หน่วย}$"
+            },
+            {
+                id: 16,
+                category: "S",
+                bloom: "Analyze",
+                skill: "Critical Thinking",
+                q_en: "Why is the Sirindhorn Hydro-Floating Solar installation's PV modules 10% to 15% more efficient than conventional land-based solar installations of equivalent size?",
+                q_th: "เพราะเหตุใดแผงโซลาร์เซลล์ของโครงการโซลาร์ลอยน้ำเขื่อนสิรินธร จึงมีประสิทธิภาพการผลิตไฟฟ้าสูงกว่าแผงโซลาร์บนบกทั่วไปที่มีขนาดเทียบเท่ากันประมาณ 10% ถึง 15%?",
+                a: "The movement of water waves dynamically cleans all sand and dirt continuously. (การกระเพื่อมของคลื่นน้ำช่วยล้างฝุ่นและเศษดินออกจากแผงอย่างสม่ำเสมอ)",
+                b: "Water bodies absorb heat, creating a cooling effect on PV panels that reduces thermal degradation loss. (มวลน้ำทำหน้าที่ดูดซับความร้อน ช่วยระบายความร้อนให้แผงโซลาร์ทำงานได้ดีขึ้น)",
+                c: "Water surface creates double solar reflection, doubling incoming light energy. (ผิวน้ำช่วยสะท้อนแสงเพิ่มเป็นสองเท่า ทำให้ได้รับพลังงานความเข้มแสงเพิ่มเป็นสองเท่า)",
+                d: "The presence of aquatic fish species decreases atmospheric humidity. (ปลาในแหล่งน้ำช่วยลดความชื้นสัมพัทธ์ในอากาศรอบๆ แผง)",
+                correct: "b",
+                explanation_en: "Solar cells suffer from reduced electrical efficiency under high heat; water acts as a thermal heat sink, cooling the panels down to maintain peak operating efficiency.",
+                explanation_th: "แผงเซลล์แสงอาทิตย์มีประสิทธิภาพการจ่ายกระแสไฟลดลงเมื่ออุณหภูมิสูงขึ้น อุณหภูมิที่เย็นของผิวน้ำช่วยลดความร้อนสะสมทำให้ประสิทธิภาพการแปลงพลังงานเพิ่มสูงขึ้น"
+            },
+            {
+                id: 17,
+                category: "S",
+                bloom: "Analyze",
+                skill: "Critical Thinking",
+                q_en: "According to current grid operations, what represents Thailand's greatest technical barrier to achieving its PDP 2024 target of 51% renewable electricity by 2037?",
+                q_th: "จากข้อมูลวิศวกรรมโครงข่ายในปัจจุบัน ข้อใดคืออุปสรรคทางเทคนิคที่ใหญ่ที่สุดของไทยในการบรรลุเป้าหมายแผนผลิตไฟฟ้า PDP 2024 ที่จะใช้พลังงานหมุนเวียน 51% ภายในปี 2037?",
+                a: "Thailand completely lacks sunny regions and wind corridors. (ไทยไม่มีอาณาเขตที่ได้รับแสงแดดจัดหรือไม่มีช่องลมผ่านเลยตลอดทั้งปี)",
+                b: "The intermittency of solar and wind requires massive grid energy storage solutions and grid infrastructure upgrades. (ความไม่สม่ำเสมอของแสงและลมทำให้ระบบต้องการแบตเตอรี่สำรองกักเก็บขนาดใหญ่และปรับปรุงระบบส่งไฟฟ้า)",
+                c: "Installing clean renewable infrastructure is officially declared illegal. (การติดตั้งโครงสร้างพื้นฐานพลังงานทดแทนนั้นผิดกฎหมาย)",
+                d: "Agricultural communities refuse to let solar panels exist near vegetation. (ชุมชนเกษตรกรรมปฏิเสธการให้มีแผงโซลาร์เซลล์ใกล้กับแปลงเพาะปลูก)",
+                correct: "b",
+                explanation_en: "Renewables are variable (intermittent); without energy storage (like batteries or pumped hydro) and a modern smart grid to balance load fluctuations, the grid faces instability risk at high penetration levels.",
+                explanation_th: "พลังงานแสงอาทิตย์และลมมีความไม่ต่อเนื่องสูง (ผลิตไม่ได้ตอนกลางคืนหรือลมสงบ) หากต้องการใช้ในสัดส่วนสูงถึง 51% จำเป็นต้องมีการลงทุนระบบกักเก็บไฟฟ้าที่ทันสมัย"
+            },
+            {
+                id: 18,
+                category: "S",
+                bloom: "Analyze",
+                skill: "Digital Literacy",
+                q_en: "Thailand's solar capacity starts at 3.4 GW in 2024. If policy expansions cause it to grow by compound rate of 20% every year, compute the expected capacity in 2 years (2026).",
+                q_th: "กำลังการผลิตโซลาร์ของประเทศไทยเริ่มต้นที่ 3.4 GW ในปี 2024 หากแผนงานส่งเสริมทำให้เกิดการเติบโตแบบสะสมปีละ 20% กำลังผลิตสะสมในอีก 2 ปีถัดไป (ปี 2026) จะมีค่าประมาณเท่าใด?",
+                a: "4.0 GW",
+                b: "4.9 GW",
+                c: "6.8 GW",
+                d: "13.6 GW",
+                correct: "b",
+                explanation_en: "Using compound growth formula: $\\text{Capacity}_{2026} = 3.4 \\times (1 + 0.20)^2 = 3.4 \\times 1.44 = 4.896\\text{ GW} \\approx 4.9\\text{ GW}$.",
+                explanation_th: "ใช้การคำนวณแบบดอกเบี้ยทบต้น: $\\text{กำลังผลิต}_{2569} = 3.4 \\times (1 + 0.20)^2 = 3.4 \\times 1.44 \\approx 4.9\\text{ GW}$"
+            },
+            {
+                id: 19,
+                category: "S",
+                bloom: "Analyze",
+                skill: "Critical Thinking",
+                q_en: "Which combination of renewable resources is highly suitable for deployment in Thailand's Northeastern (Isaan) region, given its local climate and heavy agricultural footprint?",
+                q_th: "พลังงานหมุนเวียนคู่ใดที่เหมาะสมที่สุดสำหรับการส่งเสริมและพัฒนาในพื้นที่ภาคตะวันออกเฉียงเหนือ (อีสาน) ของไทย เนื่องจากสอดคล้องกับสภาพอากาศและทรัพยากรเกษตรกรรมในท้องถิ่น?",
+                a: "Tidal and Marine Current power (พลังงานน้ำขึ้นน้ำลงและกระแสน้ำในมหาสมุทร)",
+                b: "Deep Volcanic Geothermal heat (พลังงานความร้อนจากภูเขาไฟลึก)",
+                c: "Agricultural Biomass and Solar energy (พลังงานชีวมวลจากการเกษตรและแสงอาทิตย์)",
+                d: "Large Ocean Hydro-generation only (เขื่อนกักเก็บน้ำขนาดใหญ่จากไหล่ทวีปทะเลใต้เท่านั้น)",
+                correct: "c",
+                explanation_en: "Northeastern Thailand has rich solar irradiance and abundant agricultural residues (bagasse, rice husks, cassava waste) making solar and biomass optimal.",
+                explanation_th: "ภาคอีสานมีความเข้มรังสีดวงอาทิตย์เฉลี่ยอยู่ในเกณฑ์สูง และมีวัสดุเหลือทิ้งจากการทำเกษตรจำนวนมาก (ชานอ้อย แกลบ มูลสัตว์) ทำให้เหมาะต่อการทำโรงไฟฟ้าชีวมวลและโซลาร์ฟาร์ม"
+            },
+            {
+                id: 20,
+                category: "S",
+                bloom: "Analyze",
+                skill: "Communication",
+                q_en: "Why is utility-scale wind power deployment highly UNSUITABLE for installation inside highly dense, central urban zones such as central Bangkok?",
+                q_th: "เหตุใดการติดตั้งโครงการผลิตไฟฟ้าจากพลังงานลมขนาดใหญ่ในเชิงพาณิชย์ จึงไม่เหมาะอย่างยิ่งสำหรับการจัดตั้งขึ้นในพื้นที่เขตเมืองหนาแน่นสูง เช่น ใจกลางกรุงเทพมหานคร?",
+                a: "Urban populations refuse to use any green energy products. (ประชากรในเมืองปฏิเสธที่จะบริโภคผลิตภัณฑ์ที่เป็นพลังงานสีเขียวทุกชนิด)",
+                b: "Tall urban buildings act as physical wind barriers, disrupting laminar wind flow and slowing wind velocities below required cut-in speeds. (อาคารสูงทำหน้าที่เป็นกำแพงขวางกระแสลม ทำให้ลมปั่นป่วนและลดความเร็วลมจนต่ำกว่าระดับที่ใบพัดจะเริ่มหมุนได้)",
+                c: "Urban areas have air densities that prevent wind from creating kinetic forces. (พื้นที่ในกรุงเทพฯ มีความหนาแน่นอากาศในสภาพบรรยากาศต่ำจนลมไม่สามารถสร้างแรงขับ)",
+                d: "Wind turbine installations are scientifically proven to attract intense lightning strikes directly inside city grids. (ได้รับการพิสูจน์แล้วว่ากังหันลมดึงดูดสายฟ้าฟาดในเขตเมือง)",
+                correct: "b",
+                explanation_en: "Wind turbines require continuous, laminar wind streams at reliable heights. Dense high-rises create massive wind friction, turbulence, and shadows that render turbines inefficient.",
+                explanation_th: "กังหันลมต้องการกระแสลมที่พัดผ่านอย่างราบเรียบและมีความเร็วสม่ำเสมอ แต่อาคารที่หนาแน่นในเมืองสร้างแรงต้านทานลมทำให้กระแสลมเกิดการปั่นป่วนและอ่อนกำลังลง"
+            },
+            {
+                id: 21,
+                category: "S",
+                bloom: "Evaluate",
+                skill: "Critical Thinking",
+                q_en: "What is the strongest combined environmental and national security argument for Thailand to actively replace fossil-fuel imports with local renewable resources?",
+                q_th: "ข้อใดแสดงเหตุผลที่หนักแน่นที่สุดทั้งในแง่สิ่งแวดล้อมและความมั่นคงระดับชาติ ที่ไทยควรเร่งเพิ่มการผลิตพลังงานหมุนเวียนในประเทศเพื่อลดการนำเข้าเชื้อเพลิงฟอสซิล?",
+                a: "It makes the skyline look highly futuristic and improves aesthetic scores. (มันช่วยทำให้ทัศนียภาพของเมืองดูทันสมัยขึ้นและดึงดูดใจผู้ท่องเที่ยว)",
+                b: "It reduces vulnerability to volatile global fuel markets, lowers domestic electricity costs over time, and mitigates CO₂ emissions. (ช่วยลดการพึ่งพิงตลาดเชื้อเพลิงโลกที่ผันผวน ลดค่าไฟฟ้าในระยะยาว และลดมลพิษก๊าซคาร์บอนไดออกไซด์)",
+                c: "The United Nations will impose severe financial penalties on countries with gas-fired power plants. (องค์การสหประชาชาติจะประกาศปรับเงินขั้นรุนแรงกับประเทศที่ใช้โรงไฟฟ้าก๊าซธรรมชาติ)",
+                d: "Fossil-fuel plants are proven to degrade and break down faster than solar structures during rainfall. (โรงไฟฟ้าฟอสซิลมีโอกาสชำรุดเสียหายจากฝนตกเร็วกว่าแผงโซลาร์)",
+                correct: "b",
+                explanation_en: "Replacing imported gas/coal with indigenous clean energy strengthens energy independence, isolates the country from global oil spikes, and fights global warming.",
+                explanation_th: "การลดนำเข้าเชื้อเพลิงต่างประเทศช่วยสร้างความมั่นคงทางพลังงาน ป้องกันราคาผันผวนจากวิกฤตโลก และช่วยลดการปล่อยคาร์บอนตามข้อตกลงสภาพภูมิอากาศ"
+            },
+            {
+                id: 22,
+                category: "S",
+                bloom: "Evaluate",
+                skill: "Critical Thinking",
+                q_en: "Identify the most critical engineering counter-argument against an immediate, unmanaged replacement of all natural gas power plants in Thailand with solar farms by 2030.",
+                q_th: "จงพิจารณาหาอุปสรรคทางวิศวกรรมที่เสี่ยงที่สุด หากมีการสั่งปิดโรงไฟฟ้าก๊าซธรรมชาติทั้งหมดในไทยทันทีแล้วทดแทนด้วยโซลาร์ฟาร์ม 100% ภายในปี 2030 โดยไม่มีการวางระบบเสริม?",
+                a: "Rooftop solar panels are not legally recognized as official electric components. (แผงโซลาร์บนหลังคายังไม่ได้รับการยอมรับตามข้อกำหนดกฎหมาย)",
+                b: "The lack of utility-scale energy storage would lead to massive grid instability and widespread blackouts at night or during overcast weather. (การขาดระบบกักเก็บไฟฟ้าขนาดใหญ่จะนำไปสู่ความไม่มั่นคงในสายส่ง และไฟฟ้าดับวงกว้างในช่วงที่ฝนตกหรือเวลากลางคืน)",
+                c: "Solar panels suffer chemical breakdowns when exposed directly to outdoor sunlight. (แผงโซลาร์จะชำรุดจากปฏิกิริยาเคมีเมื่อโดนแดดกลางแจ้งโดยตรง)",
+                d: "Natural gas systems are inherently cleaner and generate zero carbon byproduct compared to silicon wafers. (ก๊าซธรรมชาติเป็นระบบที่สะอาดกว่าและไม่สร้างขยะซิลิคอนเลย)",
+                correct: "b",
+                explanation_en: "Natural gas currently serves as stable 'baseload' electricity. Replacing it with solar without sufficient battery storage, pumped hydro, or backup grids creates massive supply gaps when the sun is not shining.",
+                explanation_th: "โรงไฟฟ้าก๊าซธรรมชาติทำหน้าที่พยุงกระแสไฟฟ้าพื้นฐาน (Baseload) หากเปลี่ยนเป็นโซลาร์เซลล์โดยไม่มีแบตเตอรี่สำรองขนาดใหญ่ จะทำให้ไฟฟ้าดับทันทีเมื่อไม่มีแสงแดดพัดผ่าน"
+            },
+            {
+                id: 23,
+                category: "S",
+                bloom: "Evaluate",
+                skill: "Citizenship",
+                q_en: "Which of the following fiscal and energy policies has historically proven to be most effective at encouraging middle-income Thai households to install residential rooftop solar PV systems?",
+                q_th: "นโยบายสนับสนุนและโครงสร้างอัตรารับซื้อแบบใดที่พิสูจน์แล้วว่า มีประสิทธิผลสูงสุดในการจูงใจให้ครัวเรือนไทยที่มีรายได้ปานกลางหันมาติดตั้งแผงโซลาร์บนหลังคาบ้านตนเอง?",
+                a: "Imposing heavy import duties on raw construction timber. (การเก็บภาษีนำเข้าไม้แปรรูปสำหรับงานก่อสร้างในระดับสูง)",
+                b: "Implementation of a Feed-in Tariff (FiT) providing guaranteed purchase prices for surplus solar electricity injected back into the national grid. (การใช้อัตรารับซื้อไฟฟ้าส่วนเกิน Feed-in Tariff (FiT) ที่ให้ราคารับประกันที่แน่นอนเมื่อจ่ายไฟคืนสายส่ง)",
+                c: "Banning any private vehicle from operating on rural roads on Sundays. (การห้ามรถยนต์ส่วนบุคคลวิ่งบนถนนสายรองในวันอาทิตย์)",
+                d: "Distribution of completely free electric vehicles with zero battery components installed. (การแจกโครงรถยนต์ไฟฟ้าฟรีที่ไม่มีแบตเตอรี่ภายใน)",
+                correct: "b",
+                explanation_en: "Feed-in Tariffs (FiTs) provide a guaranteed financial return for solar producers, encouraging residential investments in clean energy systems by allowing households to sell excess power to utilities.",
+                explanation_th: "อัตรา FiT (เช่น 2.17 บาท/หน่วยของไทย) ช่วยสร้างหลักประกันความคุ้มทุนแก่เจ้าของบ้าน ทำให้ผู้ลงทุนติดตั้งลดระยะเวลาคืนทุนจากการขายไฟฟ้าส่วนเกินคืนแก่การไฟฟ้า"
+            },
+            {
+                id: 24,
+                category: "S",
+                bloom: "Evaluate",
+                skill: "Critical Thinking",
+                q_en: "The Sirindhorn Hydro-Floating Solar has a capacity of 45 MW. If EGAT plans to install a similar floating hybrid at Bhumibol Dam with a capacity of 158 MW, approximately how many times larger in capacity is the planned Bhumibol installation?",
+                q_th: "โซลาร์ลอยน้ำเขื่อนสิรินธรมีขนาดกำลังผลิต 45 MW หากการไฟฟ้าฝ่ายผลิตฯ วางแผนสร้างโรงไฟฟ้าไฮบริดลอยน้ำลักษณะเดียวกันที่เขื่อนภูมิพลด้วยกำลังผลิต 158 MW แผนงานใหม่นี้จะมีขนาดใหญ่กว่ากี่เท่า?",
+                a: "0.5 times (เท่า)",
+                b: "1.5 times (เท่า)",
+                c: "2.0 times (เท่า)",
+                d: "3.5 times (เท่า)",
+                correct: "d",
+                explanation_en: "By ratio calculation: $158\\text{ MW} / 45\\text{ MW} \\approx 3.51$, which is approximately 3.5 times larger in operational capacity.",
+                explanation_th: "คำนวณตามสัดส่วนคูณหารจริง: $158\\text{ MW} / 45\\text{ MW} \\approx 3.51$ เท่า ซึ่งก็คือมีขนาดกำลังผลิตมากกว่าเดิมราวๆ 3.5 เท่าตัว"
+            },
+            {
+                id: 25,
+                category: "S",
+                bloom: "Evaluate",
+                skill: "Digital Literacy",
+                q_en: "During online research on Thailand's energy matrix, an generative AI assistant claims 'Thailand currently generates 80% of its electricity from solar power.' What is the scientifically rigorous next step you must take?",
+                q_th: "ขณะกำลังสืบค้นข้อมูลในอินเทอร์เน็ต ระบบปัญญาประดิษฐ์สร้างสรรค์ (Generative AI) ตัวหนึ่งให้ข้อมูลว่า 'ปัจจุบันประเทศไทยผลิตกระแสไฟฟ้าจากพลังงานแสงอาทิตย์สูงถึง 80%' ขั้นตอนต่อไปที่คุณควรทำคืออะไร?",
+                a: "Accept the information as completely valid because AI has access to extensive databases. (ยอมรับข้อมูลนี้ทันทีเนื่องจาก AI มีข้อมูลที่ครอบคลุมและรอบด้านมาก)",
+                b: "Directly cite the AI assistant in your official school research paper with no edits. (อ้างอิงชื่อระบบ AI ลงในโครงงานทางวิทยาศาสตร์ระดับโรงเรียนทันที)",
+                c: "Cross-examine and verify this claim against official national agency reports such as the Ministry of Energy, EGAT, or international energy tracking portals like Ember. (สืบค้นเพื่อตรวจสอบข้อมูลกับรายงานทางการของกระทรวงพลังงาน กฟผ. หรือฐานข้อมูลพลังงานโลก เช่น Ember)",
+                d: "Engage in an intense debate with the chatbot platform to make it change its wording. (พยายามพิมพ์โต้แย้งกับแชทบอทไปเรื่อยๆ เพื่อบังคับให้มันเปลี่ยนคำพูด)",
+                correct: "c",
+                explanation_en: "Generative AI can hallucinate (fabricate false data). In academic research, critical data must always be verified against primary government or verified industry sources.",
+                explanation_th: "ระบบ AI อาจเกิดอาการหลอนข้อมูล (Hallucination) หรือให้ตัวเลขที่คลาดเคลื่อน ข้อมูลสถิติจึงจำเป็นต้องสืบค้นเทียบเคียงกับหน่วยงานที่เป็นทางการของภาครัฐเพื่อความถูกต้องแม่นยำ"
+            },
+            {
+                id: 26,
+                category: "S",
+                bloom: "Create",
+                skill: "Creativity",
+                q_en: "You are tasked with leading a student design team to plan a potential rooftop solar installation project for your school building. What should be your absolute FIRST step?",
+                q_th: "คุณได้รับมอบหมายให้เป็นหัวหน้าทีมออกแบบเพื่อวางแผนโครงการติดตั้งโซลาร์เซลล์บนหลังคาอาคารเรียน ขั้นตอนแรกสุดที่คุณต้องปฏิบัติคือข้อใด?",
+                a: "Purchase commercial panels online immediately. (สั่งซื้อแผงโซลาร์เซลล์ราคาถูกจากเว็บบอร์ดออนไลน์ทันที)",
+                b: "Audit and collect the school's historical electricity consumption bills and identify roof structural safety. (ทำการสำรวจประวัติบิลค่าไฟของโรงเรียนและประเมินความปลอดภัยเชิงโครงสร้างของหลังคาอาคาร)",
+                c: "Hire a professional high-voltage contractor to drill support beams. (ว่าจ้างผู้รับเหมาแรงดันไฟฟ้าสูงให้เริ่มเจาะโครงหลังคาทันที)",
+                d: "Paint the entire school roof black to absorb ambient light. (จัดกิจกรรมทาสีหลังคาของโรงเรียนทั้งหมดเป็นสีดำเพื่อเพิ่มการดูดซับความร้อน)",
+                correct: "b",
+                explanation_en: "To size any solar installation correctly, engineers must first establish the consumption demand profiles (audit bills) and verify structural integrity of the roof layout.",
+                explanation_th: "วิศวกรรมระบบต้องเริ่มจากการรู้ข้อมูลอุปสงค์การบริโภคจริง (Audit ข้อมูลบิล) เพื่อคำนวณขนาดพิกัดติดตั้งที่สอดคล้องเหมาะสม และต้องประเมินความแข็งแรงของหลังคาเพื่อความปลอดภัย"
+            },
+            {
+                id: 27,
+                category: "S",
+                bloom: "Create",
+                skill: "Collaboration",
+                q_en: "During a collaborative Jigsaw group task on renewable sources, what is the core behavioral expectation for a student assigned to an 'Expert' group?",
+                q_th: "ในการทำกิจกรรมกลุ่มแบบต่อจิ๊กซอว์ (Jigsaw) ในวิชาวิทยาศาสตร์ ข้อใดคือความคาดหวังพฤติกรรมหลักของผู้เรียนที่ถูกคัดเลือกให้เข้าไปอยู่ใน 'กลุ่มผู้เชี่ยวชาญประจำกลุ่ม' (Expert Group)?",
+                a: "Compete with other expert groups and refuse to share findings. (แข่งขันกับผู้เชี่ยวชาญกลุ่มอื่นโดยปิดบังข้อค้นพบเพื่อชัยชนะทางการประเมิน)",
+                b: "Master the technical details of one specific source thoroughly, then teach the concepts back to home team peers. (ทำความเข้าใจเนื้อหาพลังงานเฉพาะด้านตนเองอย่างทะลุปรุโปร่ง จากนั้นนำกลับไปอธิบายสอนเพื่อนในกลุ่มหลัก)",
+                c: "Copy text directly from a classmate's worksheet word for word. (คัดลอกคำตอบจากสมุดจดของกลุ่มข้างเคียงทีละคำเพื่อความรวดเร็ว)",
+                d: "Remain completely silent and allow the teacher to perform all classroom speaking tasks. (นั่งนิ่งๆ และปล่อยให้คุณครูคอยตอบคำถามและทำงานนำเสนอแทน)",
+                correct: "b",
+                explanation_en: "The Jigsaw method functions by splitting students into specialized topic groups to master a concept, then returning to their core groups to teach peer students collaboratively.",
+                explanation_th: "กระบวนการเรียนรู้แบบ Jigsaw อาศัยการให้ตัวแทนไปศึกษาข้อมูลเชิงลึกเฉพาะหัวข้อจนเกิดความเชี่ยวชาญ เพื่อนำกลับมาถ่ายทอดสื่อสารให้เพื่อนในกลุ่มหลักเข้าใจได้ง่ายที่สุด"
+            },
+            {
+                id: 28,
+                category: "S",
+                bloom: "Create",
+                skill: "Creativity",
+                q_en: "Which software framework represents the most developmentally appropriate, functional pathway for Grade 9 students to build a simple interactive smartphone carbon footprint calculator?",
+                q_th: "เครื่องมือหรือกรอบการทำงานซอฟต์แวร์ใดที่เหมาะสมที่สุดในระดับชั้น ม.3 สำหรับการเริ่มสร้างแอปพลิเคชันมือถือคำนวณรอยเท้าคาร์บอนอย่างง่าย?",
+                a: "Manually coding high-level visual files inside expensive graphic software. (การวาดและระบายรูปโครงสร้างอินเตอร์เฟสผ่านโปรแกรมตกแต่งภาพขั้นสูง)",
+                b: "Using MIT App Inventor paired with logical guidance support from a generative LLM. (การใช้โปรแกรม MIT App Inventor ร่วมกับการสร้างชุดตรรกะคำนวณผ่าน Generative AI)",
+                c: "Recording raw data numbers in a simple, flat text notepad with no formulas. (การจดพิมพ์สถิติลงในแผ่นกระดาษหรือสมุดจดบันทึกข้อความเรียบง่ายที่มีแต่ตัวหนังสือ)",
+                d: "Sending manual updates through commercial instant messaging channels. (การส่งข้อความอัปเดตสถิติตัวเลขให้เพื่อนผ่านกลุ่มแชทส่วนตัวทุกเช้า)",
+                correct: "b",
+                explanation_en: "MIT App Inventor provides block-based visual coding which is ideal for middle-school prototype creation, and generative tools can safely aid logical mathematical block structure design.",
+                explanation_th: "MIT App Inventor เป็นแพลตฟอร์มเขียนโค้ดแบบบล็อก (Visual Block Coding) ซึ่งเข้าถึงง่ายที่สุดสำหรับนักเรียน ม.3 ในการสร้างแอปพลิเคชันต้นแบบร่วมกับการศึกษาโค้อร์ตรรกะจากปัญญาประดิษฐ์"
+            },
+            {
+                id: 29,
+                category: "S",
+                bloom: "Create",
+                skill: "Digital Literacy",
+                q_en: "To prompt an AI image generator to design a high-quality classroom infographic about Sirindhorn Hydro-Floating Solar, which prompt structure yields the most precise output?",
+                q_th: "หากต้องการป้อนคำสั่ง (Prompt) ให้ระบบปัญญาประดิษฐ์วาดภาพสร้างสรรค์แผงอินโฟกราฟิกนำเสนอเกี่ยวกับการทำงานของโซลาร์ลอยน้ำเขื่อนสิรินธร โครงสร้างคำสั่งในข้อใดจะให้ผลลัพธ์ที่สมบูรณ์และแม่นยำที่สุด?",
+                a: "'solar' ('โซลาร์')",
+                b: "'A highly descriptive, technical blueprint layout including goal, targeted middle-school student audience, dual-language EN/TH labels, and specified color layout.' (รายละเอียดวิศวกรรม: กำหนดเป้าหมาย, กลุ่มเป้าหมายผู้เรียน, ป้ายกำกับสองภาษา และสีคุมโทนชัดเจน)",
+                c: "'energy in Thailand but written only in cursive script' ('พลังงานในประเทศไทยแต่ใช้ฟอนต์โบราณสะกดอย่างเดียว')",
+                d: "'vague green draft drawing' ('แบบวาดสีเขียวๆ หยาบๆ ทั่วไป')",
+                correct: "b",
+                explanation_en: "High-quality AI generation requires detailed prompt parameters outlining target role, system goals, constraints, linguistic requirements, and style.",
+                explanation_th: "การสั่งงานระบุ Prompt ปัญญาประดิษฐ์ให้ได้รูปภาพระดับมืออาชีพ ต้องมีการแจกแจงพิกัด วัตถุประสงค์ คำอธิบาย ป้ายภาษา ข้อจำกัดด้านสี และรายละเอียดอย่างเป็นระบบ"
+            },
+            {
+                id: 30,
+                category: "S",
+                bloom: "Create",
+                skill: "Communication",
+                q_en: "Which design practice ensures optimal communication effectiveness when drafting a bilingual infographic for a Grade 9 audience?",
+                q_th: "แนวทางปฏิบัติในการออกแบบข้อใดช่วยเสริมสร้างประสิทธิผลในการสื่อสารสูงสุด เมื่อทำการสร้างสรรค์แผงอินโฟกราฟิกสองภาษาสำหรับผู้อ่านในระดับชั้น ม.3?",
+                a: "Present English text only in tiny, illegible footer locations. (การจัดวางข้อความภาษาอังกฤษไว้เฉพาะตรงตำแหน่งขอบกระดาษด้านล่างขนาดเล็กจิ๋ว)",
+                b: "Structuring clear, parallel layout pathways with English and Thai labels placed side-by-side or clearly correlated. (การจัดเรียงข้อความภาษาไทยและอังกฤษในแนวขนานกันหรือเชื่อมโยงกันอย่างเป็นระเบียบชัดเจน)",
+                c: "Using highly erratic, mismatched color fonts with extremely complex backgrounds. (การเลือกใช้ฟอนต์สลับสีที่ซับซ้อนสับสนปนเปกันอยู่บนพื้นหลังลวดลายลายตา)",
+                d: "Omitting any visual icons, leaving only dense pages of plain text. (การหลีกเลี่ยงการใช้ไอคอนนำสายตา โดยเน้นวางหน้ากระดาษเป็นตัวหนังสือล้วนๆ)",
+                correct: "b",
+                explanation_en: "Effective bilingual designs preserve equal visibility and clarity for both languages using corresponding visual structural groupings.",
+                explanation_th: "การวางสถาปัตยกรรมอินฟอร์เมชันที่ดีของสองภาษา ต้องวางคำแปลคู่เทียบขนานอย่างสมดุล ไม่สลับสับสน ทำให้ผู้อ่านสามารถเชื่อมโยงแนวคิดของทั้งสองภาษาได้อย่างรวดเร็ว"
+            },
+            {
+                id: 31,
+                category: "A",
+                bloom: "Understand",
+                skill: "Citizenship",
+                q_en: "Choosing to replace low-efficiency incandescent bulbs with modern LED light bulbs inside your household primarily highlights which ethical and civic action?",
+                q_th: "การตัดสินใจเปลี่ยนมาใช้หลอดไฟแอลอีดี (LED) แทนหลอดไส้ประจุร้อนในบ้านของนักเรียน แสดงออกถึงค่านิยมและจิตสำนึกพลเมืองในด้านใดที่เด่นชัดที่สุด?",
+                a: "Prioritizing personal design trends and brand luxury. (การให้ความสำคัญกับความล้ำสมัยตามกระแสนิยมและมูลค่าหรูหราของแบรนด์หลอดไฟ)",
+                b: "Practicing energy efficiency and personal responsibility to reduce carbon emissions. (การฝึกฝนจรรยาบรรณประหยัดพลังงานและความรับผิดชอบของบุคคลในการลดปริมาณก๊าซเรือนกระจก)",
+                c: "Demonstrating high-income spending capacity to neighbors. (การแสดงฐานะความมั่นคงทางการเงินให้เพื่อนบ้านรอบตัวรับรู้)",
+                d: "Trying to complete academic homework faster. (การพยายามทำงานส่งคุณครูให้เสร็จสิ้นอย่างรวดเร็วเพื่อผลการประเมินเท่านั้น)",
+                correct: "b",
+                explanation_en: "LED bulbs utilize roughly 80% less energy to deliver identical light output as incandescent bulbs, directly representing a personal step towards energy conservation.",
+                explanation_th: "หลอดไฟ LED กินไฟน้อยกว่าหลอดไส้แบบดั้งเดิมถึง 80% การเปลี่ยนมาใช้อุปกรณ์ประหยัดไฟจึงเป็นสะพานเชื่อมสู่การลดการใช้ทรัพยากรส่วนบุคคลอย่างแท้จริง"
+            },
+            {
+                id: 32,
+                category: "A",
+                bloom: "Evaluate",
+                skill: "Citizenship",
+                q_en: "Who is responsible for taking action to support Thailand's official net-zero greenhouse gas emissions target of 2065?",
+                q_th: "กลุ่มบุคคลใดมีส่วนรับผิดชอบและสมควรเริ่มต้นปรับพฤติกรรม เพื่อช่วยสนับสนุนการขับเคลื่อนประเทศสู่เป้าหมายเน็ตซีโร่ (Net-Zero Emissions) ภายในปี 2065?",
+                a: "Only government administrators and lawmakers. (กลุ่มผู้กำหนดนโยบายภาครัฐและฝ่ายนิติบัญญัติระดับสูงเท่านั้น)",
+                b: "Only rural agricultural farmers who own lands. (กลุ่มเกษตรกรต่างจังหวัดที่ครอบครองพื้นที่เพาะปลูกทำนาเท่านั้น)",
+                c: "Every single citizen through cumulative conscious daily choices and energy efficiency. (พลเมืองไทยทุกคนผ่านการเปลี่ยนแปลงเล็กๆ ในชีวิตประจำวันและการใช้ไฟฟ้าอย่างรู้คุณค่า)",
+                d: "Only heavy chemical manufacturing facilities. (กลุ่มโรงงานอุตสาหกรรมปิโตรเคมีขนาดใหญ่ที่มีท่อปล่อยไอเสียเท่านั้น)",
+                correct: "c",
+                explanation_en: "National environmental goals cannot succeed in isolation; they demand combined efforts from commercial entities, governmental regulations, and individual citizen lifestyle adjustments.",
+                explanation_th: "ความมั่นคงทางสภาพภูมิอากาศไม่ใช่หน้าที่ของใครคนใดคนหนึ่ง แต่ต้องพึ่งพาทั้งกฎระเบียบนโยบายจากรัฐและพฤติกรรมการอุปโภคบริโภคประหยัดพลังงานในระดับประชากรทุกคน"
+            },
+            {
+                id: 33,
+                category: "A",
+                bloom: "Evaluate",
+                skill: "Critical Thinking",
+                q_en: "If a peer student claims that 'climate change is completely made up and green technology is useless,' what represents the most scientifically sound and constructive response?",
+                q_th: "หากมีเพื่อนร่วมชั้นเรียนคนหนึ่งพูดคุยแลกเปลี่ยนขึ้นมาว่า 'ภาวะโลกร้อนไม่ใช่เรื่องจริงหรอก และเทคโนโลยีพลังงานสะอาดก็ไม่มีประโยชน์เลย' การแสดงปฏิกิริยาตอบรับตามหลักวิทยาศาสตร์ที่ดีที่สุดคือข้อใด?",
+                a: "Completely ignore the student and refuse to sit near them in class. (หลีกเลี่ยงการเจรจาด้วยและทำท่าทางไม่ยอมรับเพื่อนคนนั้นในห้องเรียน)",
+                b: "Engage in an aggressive verbal confrontation to assert dominance. (พูดเสียงดังข่มเพื่อให้อีกฝ่ายยอมจำนนในความรู้ของตนเอง)",
+                c: "Calmly share verified, peer-reviewed climate scientific data and historical temperature records as evidence. (รับฟังและแบ่งปันข้อมูลอ้างอิงทางวิทยาศาสตร์สภาพภูมิอากาศที่ผ่านการตรวจสอบแล้วและสถิติอุณหภูมิโลกอย่างใจเย็น)",
+                d: "Immediately report their personal opinions to school authorities for disciplinary action. (แจ้งเรื่องพฤติกรรมความคิดเห็นส่วนตัวของเพื่อนแก่ฝ่ายสืบสวนระเบียบของโรงเรียนเพื่อลงโทษ)",
+                correct: "c",
+                explanation_en: "Scientific discourse relies on objective evidence, empirical data, peer-reviewed publications, and calm, rational communication to dispel myths.",
+                explanation_th: "การเสวนาทางวิทยาศาสตร์ที่ดีต้องพูดคุยกันด้วยประจักษ์พยาน ข้อมูลเชิงประจักษ์ (Empirical data) และสถิติที่น่าเชื่อถือ มากกว่าการใช้อารมณ์ตัดสิน"
+            },
+            {
+                id: 34,
+                category: "A",
+                bloom: "Apply",
+                skill: "Citizenship",
+                q_en: "A student decides to walk or ride a bicycle for short-distance local travel instead of demanding a gasoline vehicle ride. What value is demonstrated?",
+                q_th: "นักเรียนคนหนึ่งเลือกที่จะเดินหรือขี่จักรยานสำหรับเดินทางระยะทางสั้นๆ ในหมู่บ้าน แทนการขอซ้อนท้ายรถจักรยานยนต์ใช้น้ำมัน พฤติกรรมนี้สะท้อนถึงเจตคติค่านิยมใด?",
+                a: "Avoiding any active physical conditioning. (ความขี้เกียจและหลีกเลี่ยงการเคลื่อนไหวร่างกายที่เหนื่อยล้า)",
+                b: "Active ecological citizenship and concern for climate footprints and personal health. (การทำหน้าที่เป็นพลเมืองตื่นรู้รักษ์สิ่งแวดล้อม ใส่ใจรอยเท้าคาร์บอนและสุขภาพตนเอง)",
+                c: "Financial extreme stinginess above all else. (ความตระหนี่ถี่เหนียวในเรื่องค่าใช้จ่ายส่วนตนเป็นประเด็นหลัก)",
+                d: "Following a viral social-media design trend. (การต้องการลอกเลียนแบบกระแสถ่ายภาพลงในสื่อสังคมออนไลน์เพื่อยอดไลก์)",
+                correct: "b",
+                explanation_en: "Active lifestyle adjustments reduce petroleum burning, helping lower greenhouse gases while enhancing physical cardiovascular fitness.",
+                explanation_th: "การเดินหรือปั่นจักรยานช่วยลดการเผาไหม้น้ำมันฟอสซิล ซึ่งลดการสร้างก๊าซเรือนกระจกโดยตรง และยังเป็นการออกกำลังกายเสริมสร้างสุขภาพพลานามัยที่ดี"
+            },
+            {
+                id: 35,
+                category: "A",
+                bloom: "Create",
+                skill: "Creativity",
+                q_en: "Initiating and designing a bilingual 'Green Energy & Sustainability Campaign' for your middle school campus displays what important 21st-century skill?",
+                q_th: "การริเริ่มและออกแบบ 'แคมเปญรณรงค์พลังงานสะอาดและความยั่งยืนสองภาษา' เพื่อดำเนินกิจกรรมภายในโรงเรียน สะท้อนให้เห็นทักษะการเรียนรู้ในศตวรรษที่ 21 ข้อใดที่สำคัญที่สุด?",
+                a: "A waste of critical curriculum preparation time. (การสูญเสียเวลาอันมีค่าในการอ่านตำราเพื่อเตรียมสอบแบบดั้งเดิม)",
+                b: "Active leadership, agency, civic responsibility and project execution. (ภาวะผู้นำเชิงรุก ความตื่นรู้ในการแก้ปัญหา และทักษะการจัดการโครงการเพื่อสังคม)",
+                c: "An attention-seeking mechanism with no real impact. (การแสดงออกเพื่อเรียกร้องความสนใจโดยไม่มีประสิทธิภาพการขับเคลื่อนใดๆ)",
+                d: "Academic stress relief caused by study overload. (กิจกรรมเพื่อการผ่อนคลายกล้ามเนื้อเนื่องจากความเครียดในการเรียนวิชาการ)",
+                correct: "b",
+                explanation_en: "Student-led campaigns are central to 21st-century citizenship, requiring coordination, public speaking, systems thinking, and leadership.",
+                explanation_th: "การจัดทำโครงการนำเสนอเพื่อสาธารณะแสดงถึงทักษะภาวะผู้นำ (Leadership) ความคิดสร้างสรรค์ และการลงมือปฏิบัติทำงานร่วมกันเพื่อสร้างการเปลี่ยนแปลงในสังคม"
+            },
+            {
+                id: 36,
+                category: "A",
+                bloom: "Evaluate",
+                skill: "Collaboration",
+                q_en: "What is the most constructive attitude when working inside a diverse group project containing conflicting opinions regarding renewable solutions?",
+                q_th: "เจตคติเชิงบวกและสร้างสรรค์ที่สุดที่นักเรียนควรปฏิบัติ เมื่อต้องร่วมงานกลุ่มที่มีความแตกต่างหลากหลายทางความคิดเห็นเกี่ยวกับการจัดสรรพลังงานทดแทนคือข้อใด?",
+                a: "Insist on executing only your ideas and ignore all other members' concerns. (ยืนยันจะใช้เฉพาะแนวความคิดของตนเองและละเลยข้อห่วงใยของสมาชิกคนอื่น)",
+                b: "Active listening, evaluating arguments with data, and building consensus with mutual respect. (การรับฟังเชิงรุก วิเคราะห์ไอเดียด้วยข้อเท็จจริง และร่วมกันสร้างข้อตกลงร่วมอย่างเคารพ)",
+                c: "Withdraw entirely from the team and let other members do the remaining tasks alone. (ถอนตัวจากการทำงานร่วมกับเพื่อนกลุ่มนี้และปล่อยให้ภาระที่เหลือตกเป็นของผู้อื่น)",
+                d: "Verbally complain directly to the teacher to get assigned to a solo project. (รายงานฟ้องครูผู้สอนทันทีเพื่อขอเปลี่ยนเป็นทำรายงานเดี่ยวแยกตัวออกมา)",
+                correct: "b",
+                explanation_en: "Productive scientific collaboration requires team players to listen to divergent opinions, examine evidence neutrally, and compromise to solve complex issues.",
+                explanation_th: "การทำงานเป็นทีมทางวิทยาศาสตร์ต้องเปิดใจกว้าง รับฟังทุกข้อกังวลอย่างเท่าเทียม วิเคราะห์บนพื้นฐานของเหตุและผลเพื่อหาทางออกที่ดีที่สุดแก่ส่วนรวม"
+            },
+            {
+                id: 37,
+                category: "S",
+                bloom: "Apply",
+                skill: "Critical Thinking",
+                q_en: "According to the national Power Development Plan (PDP 2024), what target percentage of electricity capacity in Thailand is slated to come from renewable sources by 2037?",
+                q_th: "ตามกรอบแผนพัฒนากำลังผลิตไฟฟ้าของประเทศไทย (PDP 2024) กำหนดสัดส่วนกำลังผลิตไฟฟ้าจากแหล่งพลังงานหมุนเวียนไว้ที่ร้อยละเท่าใดภายในปี 2037?",
+                a: "30%",
+                b: "41%",
+                c: "51%",
+                d: "70%",
+                correct: "c",
+                explanation_en: "Thailand's PDP 2024 revised target focuses on elevating the nation's clean energy share in electricity generation to 51% by the target milestone year of 2037.",
+                explanation_th: "แผนการปฏิรูปกำลังการผลิตไฟฟ้าแห่งชาติ PDP 2024 กำหนดเป้าหมายอย่างเป็นทางการเพื่อดันสัดส่วนพลังงานสะอาดเป็น 51% ภายในปี 2580"
+            },
+            {
+                id: 38,
+                category: "K",
+                bloom: "Remember",
+                skill: "Digital Literacy",
+                q_en: "Thailand has targeted which exact milestone year to achieve complete Net-Zero Greenhouse Gas Emissions across all socioeconomic sectors?",
+                q_th: "ประเทศไทยได้ประกาศเป้าหมายการบรรลุการปล่อยก๊าซเรือนกระจกสุทธิเป็นศูนย์ (Net-Zero GHG Emissions) ไว้ในปีเป้าหมายข้อใด?",
+                a: "2030",
+                b: "2050",
+                c: "2065",
+                d: "2100",
+                correct: "c",
+                explanation_en: "Thailand targets Carbon Neutrality by 2050 and Net-Zero Greenhouse Gas emissions across all structural industries by 2065.",
+                explanation_th: "ประเทศไทยกำหนดเป้าหมายการเป็นกลางทางคาร์บอน (Carbon Neutrality) ในปี 2050 และปล่อยก๊าซเรือนกระจกสุทธิเป็นศูนย์ (Net-Zero) ในปี 2065"
+            },
+            {
+                id: 39,
+                category: "S",
+                bloom: "Analyze",
+                skill: "Critical Thinking",
+                q_en: "Why is biomass combustion classified as scientifically 'carbon-neutral' in principal, despite actively releasing carbon dioxide from the chimney when burned?",
+                q_th: "เพราะเหตุใดการเผาไหม้เชื้อเพลิงชีวมวลจึงจัดเป็นระบบที่เป็นกลางทางคาร์บอน (Carbon-Neutral) ในเชิงหลักการวิทยาศาสตร์ แม้ว่าจะมีการปล่อยก๊าซ CO₂ ออกมาขณะเผาไหม้?",
+                a: "Biomass contains a secret cooling chemical that absorbs the gas internally. (เพราะชีวมวลประกอบด้วยสารเคมีระบายความร้อนที่สามารถดูดก๊าซไว้กับตัวได้)",
+                b: "The amount of CO₂ released during burning is equal to the CO₂ absorbed by the biomass crops through photosynthesis during their growth lifecycle. (ปริมาณคาร์บอนไดออกไซด์ที่ปล่อยขณะเผา มีสัดส่วนเท่ากับที่พืชนั้นดึงไปสะสมจากอากาศเพื่อใช้เติบโตผ่านการสังเคราะห์แสง)",
+                c: "Biomass crops only grow deep in isolated underground caverns with no atmospheric contact. (เพราะพืชพลังงานเติบโตเฉพาะในอุโมงค์ลึกใต้ดินที่ไม่มีการสัมผัสชั้นบรรยากาศ)",
+                d: "Biomass emissions do not rise up to mix with greenhouse gases. (ควันจากการเผาไหม้ชีวมวลมีความหนาแน่นเฉพาะตัวที่ไม่สามารถลอยตัวขึ้นไปทำลายชั้นโอโซนได้)",
+                correct: "b",
+                explanation_en: "Biomass releases carbon that was recently extracted from the atmospheric cycle by plants. Unlike fossils which add long-buried carbon back into circulation, biomass recycling is theoretically closed-loop.",
+                explanation_th: "การใช้ชีวมวลเป็นการหมุนเวียนคาร์บอนในชั้นบรรยากาศปัจจุบัน เนื่องจากพืชดึงก๊าซมาเก็บไว้ขณะมีชีวิต เมื่อนำไปเผาก็เท่ากับคืนคาร์บอนเดิมกลับไปต่างจากการใช้ฟอสซิลที่เป็นการดึงคาร์บอนยุคดึกดำบรรพ์ขึ้นมาเพิ่ม"
+            },
+            {
+                id: 40,
+                category: "S",
+                bloom: "Create",
+                skill: "Creativity",
+                q_en: "Which educational assignment combines the use of Artificial Intelligence (AI) and renewable energy awareness most productively for Grade 9 students?",
+                q_th: "กิจกรรมการมอบหมายงานโครงงานในข้อใด ที่ผสานการใช้ทักษะปัญญาประดิษฐ์ (AI) เข้ากับการรณรงค์พลังงานทดแทนได้อย่างสร้างสรรค์และเกิดผลเชิงทักษะสูงสุดสำหรับผู้เรียน ม.3?",
+                a: "Copying carbon tax legislation rules directly from a website page. (การคัดลอกกฎหมายสิทธิคาร์บอนจากอินเทอร์เน็ตลงมาแปะในสมุดบันทึกเพื่อจดส่งครู)",
+                b: "Building and testing an AI-driven chatbot assistant designed to audit home energy bills and provide saving action lists. (การพัฒนาและทดลองระบบแชทบอทอัจฉริยะที่ช่วยวิเคราะห์ค่าไฟในบ้านของเพื่อนและเสนอแนวทางสไตล์สีเขียว)",
+                c: "Watching Hollywood movies about environmental disasters. (การนั่งชมภาพยนตร์ไซไฟแนวโลกร้อนระทึกขวัญร่วมกันในเวลาพักผ่อน)",
+                d: "Memorizing lists of global carbon emission indices of various foreign countries. (การท่องจำตารางดัชนีปริมาณการปล่อยก๊าซคาร์บอนไดออกไซด์ของนานาชาติตามลำดับ)",
+                correct: "b",
+                explanation_en: "Designing a custom AI assistant (chatbot) empowers students to research logical rules of energy conservation, practice basic computational syntax, and implement a utility designed for community impact.",
+                explanation_th: "การพัฒนาแชทบอทวิเคราะห์พฤติกรรมการใช้ไฟ บังคับให้ผู้เรียนต้องสืบค้นหาเกณฑ์มาตรฐาน ออกแบบชุดตรรกะคำสั่ง (Prompt/Code) และสร้างผลงานที่ใช้ช่วยสังคมได้จริง"
+            }
+        ];
+
+        let studentMetadata = {
+            name: "",
+            id: "",
+            classroom: ""
+        };
+
+        let examTimer = null;
+        let timeRemaining = 25 * 60; // 25 minutes in seconds
+        let responses = {}; // Question IDs and selected options
+        let reviewFlags = {}; // Flagged questions
+
+        // INITIALIZE APPLICATION VIEW
+        window.onload = function() {
+            renderQuestions();
+            renderNavigatorGrid();
+        };
+
+        function startExamination() {
+            const name = document.getElementById('student-name').value.trim();
+            const id = document.getElementById('student-id').value.trim();
+            const sClass = document.getElementById('student-class').value.trim();
+
+            if (!name || !id || !sClass) {
+                showDialog("Registration Missing", "Please complete all demographic fields (Name, ID, and Class) before entering the examination environment.\n\nกรุณากรอกข้อมูลส่วนตัวให้ครบถ้วนก่อนเข้าสู่ห้องสอบ");
+                return;
+            }
+
+            studentMetadata = { name, id, classroom: sClass };
+
+            // Update UI widgets
+            document.getElementById('widget-student-name').innerText = "Name: " + studentMetadata.name;
+            document.getElementById('widget-student-id').innerText = "ID: " + studentMetadata.id;
+            document.getElementById('widget-student-class').innerText = "Class: " + studentMetadata.classroom;
+
+            // Shift screens
+            document.getElementById('demographics-screen').classList.add('hidden');
+            document.getElementById('exam-room').classList.remove('hidden');
+
+            // Begin timer clock ticking
+            startTimer();
+        }
+
+        // TIMER CLOCK LOGIC
+        function startTimer() {
+            examTimer = setInterval(function() {
+                if (timeRemaining <= 0) {
+                    clearInterval(examTimer);
+                    forceSubmitExam();
+                } else {
+                    timeRemaining--;
+                    updateTimerUI();
+                }
+            }, 1000);
+        }
+
+        function updateTimerUI() {
+            const mins = Math.floor(timeRemaining / 60);
+            const secs = timeRemaining % 60;
+            const displayTime = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            
+            const timerClock = document.getElementById('countdown-clock');
+            timerClock.innerText = displayTime;
+
+            // Change timer style in last minute
+            if (timeRemaining <= 60) {
+                timerClock.classList.add('animate-pulse');
+            } else {
+                timerClock.classList.remove('animate-pulse');
+            }
+        }
+
+        // GENERATING THE 40 DYNAMIC QUESTION BLOCKS
+        function renderQuestions() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+
+            examQuestions.forEach((q, idx) => {
+                const questionBlock = document.createElement('div');
+                questionBlock.id = `q-block-${q.id}`;
+                questionBlock.className = "bg-white p-6 rounded-lg border border-stone-300 shadow-sm relative";
+
+                questionBlock.innerHTML = `
+                    <div class="flex justify-between items-start gap-4 mb-3 pb-2 border-b border-stone-100">
+                        <span class="text-xs uppercase font-bold tracking-wider text-stone-500">Question ${idx + 1} of 40 | ข้อที่ ${idx + 1}</span>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[10px] uppercase font-bold bg-stone-100 text-stone-700 px-2 py-0.5 rounded border border-stone-200">
+                                ${q.category} • ${q.bloom}
+                            </span>
+                            <button onclick="toggleFlag(${q.id})" id="flag-btn-${q.id}" class="text-stone-400 hover:text-amber-500 transition duration-150">
+                                🏳️ Flag | ปักหมุด
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Question Content -->
+                    <p class="text-base font-bold text-stone-900 leading-relaxed mb-1">${q.q_en}</p>
+                    <p class="text-base text-stone-800 leading-relaxed mb-4 italic">${q.q_th}</p>
+
+                    <!-- Answer Options Grid -->
+                    <div class="space-y-3">
+                        ${['a', 'b', 'c', 'd'].map(opt => {
+                            const optionText = q[opt];
+                            return `
+                                <div class="flex items-center">
+                                    <input type="radio" name="question-${q.id}" id="q-${q.id}-opt-${opt}" value="${opt}" onchange="recordChoice(${q.id}, '${opt}')" class="hidden">
+                                    <label for="q-${q.id}-opt-${opt}" class="w-full text-sm py-2.5 px-4 bg-stone-50 hover:bg-stone-100 border border-stone-300 rounded cursor-pointer transition duration-150 flex items-start gap-3">
+                                        <span class="font-bold uppercase tracking-wide text-stone-600">${opt.toUpperCase()}.</span>
+                                        <span class="text-stone-800">${optionText}</span>
+                                    </label>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+                container.appendChild(questionBlock);
+            });
+        }
+
+        // SIDEBAR BUTTON MAPPER GENERATOR
+        function renderNavigatorGrid() {
+            const navigator = document.getElementById('exam-grid-navigator');
+            navigator.innerHTML = '';
+
+            examQuestions.forEach((q, idx) => {
+                const navButton = document.createElement('button');
+                navButton.id = `nav-btn-${q.id}`;
+                navButton.className = "p-2 bg-white text-stone-700 border border-stone-300 text-center font-bold rounded text-xs transition duration-150 hover:bg-stone-100";
+                navButton.innerText = idx + 1;
+                navButton.onclick = function() {
+                    document.getElementById(`q-block-${q.id}`).scrollIntoView({ behavior: 'smooth', block: 'center' });
+                };
+                navigator.appendChild(navButton);
+            });
+        }
+
+        // TRACK USER RESPONSE RECORDINGS
+        function recordChoice(qId, choice) {
+            responses[qId] = choice;
+
+            // Reflect state in navigator grid
+            const navButton = document.getElementById(`nav-btn-${qId}`);
+            if (navButton) {
+                navButton.classList.remove('bg-white', 'text-stone-700', 'border-stone-300');
+                navButton.classList.add('bg-stone-900', 'text-white', 'border-stone-950');
+            }
+        }
+
+        // TOGGLE REVIEWS (FLAGGING)
+        function toggleFlag(qId) {
+            const flagBtn = document.getElementById(`flag-btn-${qId}`);
+            const navBtn = document.getElementById(`nav-btn-${qId}`);
+
+            if (reviewFlags[qId]) {
+                delete reviewFlags[qId];
+                flagBtn.classList.remove('text-amber-500', 'font-bold');
+                flagBtn.classList.add('text-stone-400');
+                
+                // Re-apply original selection indicator class or default
+                if (responses[qId]) {
+                    navBtn.classList.remove('bg-amber-400', 'text-stone-900');
+                    navBtn.classList.add('bg-stone-900', 'text-white');
+                } else {
+                    navBtn.classList.remove('bg-amber-400', 'text-stone-900');
+                    navBtn.classList.add('bg-white', 'text-stone-700');
+                }
+            } else {
+                reviewFlags[qId] = true;
+                flagBtn.classList.add('text-amber-500', 'font-bold');
+                flagBtn.classList.remove('text-stone-400');
+
+                navBtn.classList.remove('bg-white', 'bg-stone-900', 'text-white');
+                navBtn.classList.add('bg-amber-400', 'text-stone-900');
+            }
+        }
+
+        // CONFIRM SUBMIT
+        function triggerSubmitConfirmation() {
+            const totalAnswered = Object.keys(responses).length;
+            const remaining = 40 - totalAnswered;
+
+            if (remaining > 0) {
+                showConfirm(
+                    "Confirm Submission",
+                    `You have left ${remaining} questions unanswered. Are you certain you want to submit your paper?\n\nคุณยังไม่ได้ตอบอีก ${remaining} ข้อ มั่นใจหรือไม่ว่าต้องการส่งกระดาษคำตอบ?`,
+                    function() {
+                        hideDialog();
+                        calculateResults();
+                    }
+                );
+            } else {
+                showConfirm(
+                    "Confirm Submission",
+                    "Do you want to submit your science examination paper now?\n\nคุณต้องการส่งกระดาษคำตอบวิชาวิทยาศาสตร์ตอนนี้เลยหรือไม่?",
+                    function() {
+                        hideDialog();
+                        calculateResults();
+                    }
+                );
+            }
+        }
+
+        function forceSubmitExam() {
+            showDialog("Time Expired", "The 25-minute exam timer has reached zero. Your answers have been locked and submitted for automated assessment.");
+            setTimeout(function() {
+                hideDialog();
+                calculateResults();
+            }, 3000);
+        }
+
+        // EVALUATE GRADES & DIAGNOSTICS
+        let finalGrade = "-";
+        let scorePercent = 0;
+        let score = 0;
+        let timeSpentFormatted = "00:00";
+
+        function calculateResults() {
+            clearInterval(examTimer);
+
+            // Compute time spent
+            const totalSecondsSpent = (25 * 60) - timeRemaining;
+            const mins = Math.floor(totalSecondsSpent / 60);
+            const secs = totalSecondsSpent % 60;
+            timeSpentFormatted = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+
+            score = 0;
+            
+            // Diagnostics categories setup
+            const categoryScores = {
+                "K": { correct: 0, total: 0 },
+                "S": { correct: 0, total: 0 },
+                "A": { correct: 0, total: 0 }
+            };
+
+            const auditContainer = document.getElementById('answers-audit-trail');
+            auditContainer.innerHTML = '';
+
+            examQuestions.forEach((q, idx) => {
+                const isCorrect = responses[q.id] === q.correct;
+                if (isCorrect) {
+                    score++;
+                    categoryScores[q.category].correct++;
+                }
+                categoryScores[q.category].total++;
+
+                // Build audit nodes
+                const auditCard = document.createElement('div');
+                auditCard.className = `p-5 rounded-lg border-l-4 ${isCorrect ? 'border-green-600 bg-green-50/50' : 'border-red-600 bg-red-50/50'} border-stone-200 border shadow-sm`;
+                
+                const selectedText = responses[q.id] ? q[responses[q.id]] : "No Response (ยังไม่ได้ตอบ)";
+                const correctText = q[q.correct];
+
+                auditCard.innerHTML = `
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-xs uppercase font-bold text-stone-500">Question ${idx + 1} | ข้อที่ ${idx + 1}</span>
+                        <span class="text-xs font-bold ${isCorrect ? 'text-green-700' : 'text-red-700'} uppercase">
+                            ${isCorrect ? '✓ Correct | ถูกต้อง' : '✗ Incorrect | ผิด'}
+                        </span>
+                    </div>
+                    <p class="text-sm font-bold text-stone-900 mb-1">${q.q_en}</p>
+                    <p class="text-sm text-stone-700 mb-4 italic">${q.q_th}</p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-sans mb-4">
+                        <div class="p-3 rounded bg-white border">
+                            <p class="font-bold uppercase text-stone-500">Your Selection | คำตอบของคุณ</p>
+                            <p class="mt-1 font-semibold text-stone-800">${selectedText}</p>
+                        </div>
+                        <div class="p-3 rounded bg-white border">
+                            <p class="font-bold uppercase text-stone-500">Correct Answer | คำตอบที่ถูกต้อง</p>
+                            <p class="mt-1 font-semibold text-stone-800">${correctText}</p>
+                        </div>
+                    </div>
+
+                    <div class="p-4 bg-stone-100 rounded-md text-xs leading-relaxed text-stone-700">
+                        <p class="font-bold uppercase text-stone-600 mb-1">Teacher Feedback | อธิบายคำตอบ:</p>
+                        <p class="font-semibold">${q.explanation_en}</p>
+                        <p class="italic mt-1 text-stone-600">${q.explanation_th}</p>
+                    </div>
+                `;
+                auditContainer.appendChild(auditCard);
+            });
+
+            // Raw statistics computations
+            scorePercent = (score / 40) * 100;
+            
+            if (scorePercent >= 80) finalGrade = "A (Excellent | ดีเยี่ยม)";
+            else if (scorePercent >= 70) finalGrade = "B (Good | ดีมาก)";
+            else if (scorePercent >= 60) finalGrade = "C (Pass | ผ่านเกณฑ์)";
+            else if (scorePercent >= 50) finalGrade = "D (Needs Improvement | ควรปรับปรุง)";
+            else finalGrade = "F (Unsatisfactory | ต่ำกว่าเกณฑ์)";
+
+            // Update DOM score displays
+            document.getElementById('final-raw-score').innerText = `${score} / 40`;
+            document.getElementById('final-academic-grade').innerText = finalGrade.split(' ')[0];
+            document.getElementById('time-spent-badge').innerText = timeSpentFormatted;
+
+            // Compute diagnostic narrative
+            let strengthsText = "Excellent conceptual performance. You demonstrated clear understanding across core environmental definitions, chemical photosynthesis relationships, and basic conversion formulas.";
+            let weaknessesText = "Please review mathematical calculations of daily solar outputs ($E = P \\times t$), capacity factors (CF), and the policy details of Thailand's Power Development Plan (PDP 2024 targets).";
+
+            if (categoryScores["S"].correct < 10) {
+                weaknessesText = "Significant difficulty was noted with calculations of actual daily capacity outputs, monthly utility bills, and converting units to standard kWh.";
+            } else if (categoryScores["A"].correct < 10) {
+                weaknessesText = "Struggled with critical 21st-century environmental action concepts, such as collective stewardship and active ecological citizenship behavior.";
+            }
+
+            document.getElementById('strengths-report').innerText = strengthsText;
+            document.getElementById('weaknesses-report').innerText = weaknessesText;
+
+            // Switch views
+            document.getElementById('exam-room').classList.add('hidden');
+            document.getElementById('results-room').classList.remove('hidden');
+            
+            // Scroll to view results
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // GENERATING THE DIAGNOSTIC MS WORD DOCUMENT (`.doc` BLOB)
+        function downloadDiagnosticReportDoc() {
+            const htmlContent = `
+                <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+                <head>
+                    <title>Academic Diagnostic Report Card</title>
+                    <style>
+                        body {
+                            font-family: 'Times New Roman', serif;
+                            margin: 1.5in;
+                            font-size: 11pt;
+                            line-height: 1.5;
+                        }
+                        h1 {
+                            font-size: 18pt;
+                            text-align: center;
+                            text-transform: uppercase;
+                            margin-bottom: 2px;
+                        }
+                        h2 {
+                            font-size: 13pt;
+                            text-align: center;
+                            font-style: italic;
+                            margin-top: 0px;
+                            margin-bottom: 25px;
+                        }
+                        .meta-table {
+                            width: 100%;
+                            border-collapse: collapse;
+                            margin-bottom: 30px;
+                        }
+                        .meta-table td {
+                            padding: 6px;
+                            border: 1px solid #000;
+                        }
+                        .metric-card {
+                            background-color: #f6f6f6;
+                            padding: 15px;
+                            border: 2px double #000;
+                            text-align: center;
+                            margin-bottom: 30px;
+                        }
+                        .section-title {
+                            font-size: 12pt;
+                            font-weight: bold;
+                            text-transform: uppercase;
+                            border-bottom: 2px solid #000;
+                            margin-top: 30px;
+                            margin-bottom: 10px;
+                            padding-bottom: 3px;
+                        }
+                        .question-review {
+                            margin-bottom: 20px;
+                            padding-bottom: 15px;
+                            border-bottom: 1px dashed #cccccc;
+                        }
+                        .label-tag {
+                            font-weight: bold;
+                            font-size: 9pt;
+                            color: #555555;
+                        }
+                    </style>
+                </head>
+                <body>
+                    <h1>SAINT GABRIEL BILINGUAL ACADEMY</h1>
+                    <h2>Academic Diagnostic Report: Renewable Energy & Sustainability</h2>
+                    
+                    <div class="section-title">I. STUDENT REGISTRATION DETAILS</div>
+                    <table class="meta-table">
+                        <tr>
+                            <td><b>Student Name | ชื่อผู้สอบ:</b></td>
+                            <td>${studentMetadata.name}</td>
+                        </tr>
+                        <tr>
+                            <td><b>Student ID | เลขประจำตัว:</b></td>
+                            <td>${studentMetadata.id}</td>
+                        </tr>
+                        <tr>
+                            <td><b>Classroom | ชั้นเรียน:</b></td>
+                            <td>${studentMetadata.classroom}</td>
+                        </tr>
+                        <tr>
+                            <td><b>Date of Assessment | วันที่ประเมิน:</b></td>
+                            <td>${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</td>
+                        </tr>
+                    </table>
+
+                    <div class="section-title">II. SUMMATIVE PERFORMANCE SUMMARY</div>
+                    <div class="metric-card">
+                        <p style="font-size: 14pt; margin: 0; font-weight: bold;">FINAL GRADE: ${finalGrade}</p>
+                        <p style="font-size: 11pt; margin: 4px 0 0 0;">Total Assessment Score: <b>${score} / 40 Marks (${scorePercent.toFixed(1)}%)</b></p>
+                        <p style="font-size: 10pt; margin: 2px 0 0 0; color: #555;">Time Taken: ${timeSpentFormatted} out of 25:00 min</p>
+                    </div>
+
+                    <div class="section-title">III. INDIVIDUAL COGNITIVE DIAGNOSIS</div>
+                    <p><b>Cognitive Strengths & Mastery Areas | จุดเด่นของผู้เรียน:</b></p>
+                    <p style="margin-left: 20px; text-align: justify;">${document.getElementById('strengths-report').innerText}</p>
+                    
+                    <p style="margin-top: 15px;"><b>Critical Improvement Fields & Recommendations | แผนการปรับปรุงทักษะ:</b></p>
+                    <p style="margin-left: 20px; text-align: justify;">${document.getElementById('weaknesses-report').innerText}</p>
+
+                    <div class="section-title">IV. COMPLETE ITEM-BY-ITEM ACADEMIC LOG</div>
+                    ${examQuestions.map((q, idx) => {
+                        const isCorrect = responses[q.id] === q.correct;
+                        const selText = responses[q.id] ? q[responses[q.id]] : "No Response (ยังไม่ได้ตอบ)";
+                        const correctText = q[q.correct];
+                        return `
+                            <div class="question-review">
+                                <p style="margin: 0;"><b>Question ${idx + 1} (${q.category} - ${q.bloom}):</b> ${q.q_en}</p>
+                                <p style="margin: 3px 0 8px 0; font-style: italic; color: #333;">${q.q_th}</p>
+                                <p style="margin: 2px 0;">• Student Selected | คำตอบของคุณ: <i>${selText}</i></p>
+                                <p style="margin: 2px 0;">• Correct Answer | คำตอบที่แท้จริง: <b>${correctText}</b></p>
+                                <p style="margin: 2px 0; font-weight: bold; color: ${isCorrect ? '#2e7d32' : '#c62828'};">Result Status | สถานะคะแนน: ${isCorrect ? '✓ SECURED' : '✗ UNSUCCESSFUL'}</p>
+                                <p style="margin: 6px 0 0 0; font-size: 10pt; background: #fafafa; padding: 5px;">
+                                    <b>Bilingual Feedback:</b> ${q.explanation_en}<br/>
+                                    <i>แปลภาษาไทย:</i> ${q.explanation_th}
+                                </p>
+                            </div>
+                        `;
+                    }).join('')}
+                </body>
+                </html>
+            `;
+
+            // Convert content into blob and prompt download
+            const blob = new Blob(['\ufeff' + htmlContent], {
+                type: 'application/msword'
+            });
+
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `Diagnostic_Report_${studentMetadata.id || 'Student'}.doc`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // CONTROL PERSISTENT DIALOG MODALS (NO BROWSER ALERTS PERMITTED)
+        function showDialog(title, message) {
+            document.getElementById('alert-title').innerText = title;
+            document.getElementById('alert-message').innerText = message;
+            
+            // Set up default dismiss action
+            const actionContainer = document.getElementById('alert-actions');
+            actionContainer.innerHTML = `
+                <button onclick="hideDialog()" class="border border-stone-400 bg-stone-900 hover:bg-stone-800 text-white font-bold text-xs uppercase px-5 py-2.5">
+                    Dismiss | ปิด
+                </button>
+            `;
+            
+            document.getElementById('alert-modal').classList.remove('hidden');
+        }
+
+        function showConfirm(title, message, confirmCallback) {
+            document.getElementById('alert-title').innerText = title;
+            document.getElementById('alert-message').innerText = message;
+            
+            const actionContainer = document.getElementById('alert-actions');
+            actionContainer.innerHTML = `
+                <button onclick="hideDialog()" class="border border-stone-400 hover:bg-stone-100 text-stone-800 font-bold text-xs uppercase px-5 py-2.5">
+                    Cancel | ยกเลิก
+                </button>
+                <button id="confirm-action-btn" class="bg-red-600 hover:bg-red-700 text-white font-bold text-xs uppercase px-5 py-2.5">
+                    Proceed | ดำเนินการ
+                </button>
+            `;
+            
+            document.getElementById('confirm-action-btn').onclick = confirmCallback;
+            document.getElementById('alert-modal').classList.remove('hidden');
+        }
+
+        function hideDialog() {
+            document.getElementById('alert-modal').classList.add('hidden');
+        }
+
+        function restartExaminationProcess() {
+            clearInterval(examTimer);
+            timeRemaining = 25 * 60;
+            responses = {};
+            reviewFlags = {};
+            
+            // Shift screen elements
+            document.getElementById('results-room').classList.add('hidden');
+            document.getElementById('demographics-screen').classList.remove('hidden');
+            
+            // Re-render components to default states
+            renderQuestions();
+            renderNavigatorGrid();
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
